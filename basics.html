@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأساسيات — ما وراء النقطة</title>
+<meta name="description" content="أربع أفكار تكفي لفهم الثقوب السوداء بدون رياضيات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="basics">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">المحطة 1</span>
+    <h1>ابدأ من <span class="hl">الصفر</span></h1>
+    <p class="lead">أربع أفكار فقط. بعدها ستفهم السؤال الذي يدور حوله الموقع كله.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="grid rv">
+        <div class="card" style="--cc:#2ee6c5"><span class="stepno">1</span><h3>الجاذبية انحناء</h3>
+          <p>تخيّل قماشًا مشدودًا. ضع عليه كرة بولينج فيغوص. كرة صغيرة تُدحرج بقربها ستدور نحوها. لا أحد «يشدّها»، هي فقط تتبع الانحناء. هذا ما قاله أينشتاين: الكتلة تحني الزمكان.</p></div>
+        <div class="card" style="--cc:#7ee8fa"><span class="stepno">2</span><h3>الثقب الأسود انحناء شديد</h3>
+          <p>اضغط كتلة كبيرة جدًا في حيّز صغير جدًا، فيصبح الانحناء عميقًا لدرجة أن الضوء، أسرع شيء في الكون، لا يخرج منه.</p></div>
+        <div class="card" style="--cc:#a8f08a"><span class="stepno">3</span><h3>الأفق نقطة اللاعودة</h3>
+          <p>ليس جدارًا ماديًا. هو حدّ إن عبرته لا تستطيع العودة. نصف قطره <span class="m">r<sub>s</sub> = 2GM/c²</span>. للشمس سيكون 2.95 كم فقط.</p></div>
+        <div class="card" style="--cc:#ff8a98"><span class="stepno">4</span><h3>التفرد حيث تنتهي الخريطة</h3>
+          <p>في المركز تقول المعادلات إن الانحناء يصير لانهائيًا. هذا لا يعني بالضرورة أن هناك «شيئًا» لانهائيًا. يعني أن النظرية نفسها لا تستطيع الاستمرار هناك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">جرّب بنفسك</span>
+      <h2>ورقة الزمكان</h2>
+      <p>اسحب الكتلة بالماوس أو بإصبعك. الكرة البيضاء تدور حولها. زِد الكتلة وشاهد الشبكة تنثني أكثر.</p>
+      <div class="sim rv">
+        <canvas id="sim-grid" aria-label="محاكاة شبكة زمكان منحنية حول كتلة مع جسم يدور"></canvas>
+        <div class="ctl">
+          <label for="gm">الكتلة <input id="gm" type="range" min=".5" max="2" step=".1" value="1"><output id="gm-o">1.0×</output></label>
+          <button class="btn" id="gm-reset" type="button">إعادة الكرة</button>
+        </div>
+        <p class="cap">رسم توضيحي بتقريب نيوتني مبسّط. الغرض إظهار الفكرة، وليس حساب مدارات حقيقية.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">قاموس سريع</span>
+      <h2>كلمات سنستخدمها</h2>
+      <div class="grid rv">
+        <div class="card"><h3>الزمكان</h3><p>المكان والزمن معًا كنسيج واحد.</p></div>
+        <div class="card"><h3>أفق الحدث</h3><p>حدّ اللاعودة حول الثقب الأسود.</p></div>
+        <div class="card"><h3>التفرد</h3><p>الموضع الذي تفشل فيه معادلات النسبية.</p></div>
+        <div class="card"><h3>الانحناء</h3><p>مقدار تشوّه الزمكان في نقطة ما.</p></div>
+        <div class="card"><h3>المسار الجيوديسي</h3><p>أقصر مسار تتبعه جسيمة تسقط بحرية.</p></div>
+        <div class="card"><h3>الدوران</h3><p>الثقب الدوّار يجرّ الزمكان معه. هنا تظهر الحلقة.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+<script src="js/basics.js" defer></script>
+</body>
+</html>

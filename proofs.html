@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البراهين — ما وراء النقطة</title>
+<meta name="description" content="ست مسائل مشتقة خطوة بخطوة مع شرح مبسط لكل واحدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="proofs">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">المحطة 5</span>
+    <h1>ست مسائل، <span class="hl">كل خطوة مكتوبة</span></h1>
+    <p class="lead">افتح أي مسألة. في أولها شرح بكلمات بسيطة، ثم الاشتقاق. استخدمنا وحدات c = G = 1 إلا حيث ذُكر غير ذلك.</p>
+    <p><span class="badge b-ok">مثبت جبريًا</span> <span class="badge b-num">فُحص عدديًا</span> <span class="badge b-heur">استدلال</span></p>
+  </div>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+
+<details class="proof" open>
+<summary>1. توازن حلقة نسبية <span class="badge b-ok">جبري</span><span class="badge b-num">عددي</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> حلقة تدور عليها شحنات. الشدّ يشدّها للداخل، والحركة تدفعها للخارج. نبحث عن السرعة التي يتعادلان عندها، ونحسب كتلة الحلقة في هذه الحالة.</div>
+<ol>
+<li>الرموز: <span class="m">U</span> الطاقة لكل وحدة طول، <span class="m">T</span> التوتر، <span class="m">v</span> سرعة التيار، و<span class="m">γ = 1/√(1−v²)</span>.</li>
+<li>متجه الحركة <span class="m">u = γ(1, v)</span> والمتجه المماسي <span class="m">t = γ(v, 1)</span> في الإحداثيين (الزمن، الزاوية).</li>
+<li>موتر الطاقة للوتر النسبي:<div class="eq">T<sup>μν</sup> = U u<sup>μ</sup>u<sup>ν</sup> − T t<sup>μ</sup>t<sup>ν</sup></div></li>
+<li>المركّبة الحلقية:<div class="eq">T<sup>φφ</sup> = γ²(U v² − T)</div></li>
+<li>التوازن يعني انعدام الضغط الحلقي الصافي، T<sup>φφ</sup> = 0:<div class="eq"><b>v² = T / U</b></div>أي أن سرعة التيار تساوي سرعة الموجات العرضية.</li>
+<li>مركّبة الطاقة <span class="m">T<sup>tt</sup> = γ²(U − T v²)</span>. نعوّض <span class="m">v² = T/U</span> فيكون <span class="m">γ² = U/(U−T)</span>، ومنها:<div class="eq">T<sup>tt</sup> = (U²−T²)/(U−T) = <b>U + T</b></div></li>
+<li>إذن الكتلة الكلية لحلقة نصف قطرها R:<div class="eq">M = 2πR (U + T) / c²</div></li>
+</ol>
+<div class="note warn"><b>حدود</b><p>تقريب لوتر رفيع في فضاء مسطح. والوتر النسبي الصافي (U = T) لا يتوازن أبدًا لأنه يتطلب v = 1. تحققنا عدديًا: الخطأ بمقدار 10⁻¹⁵.</p></div>
+</div>
+</details>
+
+<details class="proof">
+<summary>2. متى تصبح الحلقة ثقبًا أسود؟ <span class="badge b-heur">استدلال</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> نقارن حجم الحلقة بنصف قطر أفق كتلتها. إن كانت الحلقة أصغر من أفقها فهي محتجزة. النتيجة مفاجئة: الحجم لا يهم.</div>
+<ol>
+<li>نصف قطر الأفق لكتلة M: <span class="m">r<sub>s</sub> = 2GM/c²</span>.</li>
+<li>نعوّض الكتلة من المسألة 1: <div class="eq">r<sub>s</sub> = 4πG R (U+T) / c⁴</div></li>
+<li>نفترض (تخمين الطوق) أن الحلقة تُحتجز إذا كان <span class="m">R ≤ r<sub>s</sub></span>:<div class="eq"><b>4πG (U+T) / c⁴ ≥ 1</b></div> نصف القطر R يُختصر من الطرفين.</li>
+<li>إذن الشرط على الكثافة الخطية فقط:<div class="eq">U + T ≥ c⁴ / (4πG) ≈ 9.63 × 10⁴² N</div></li>
+</ol>
+<div class="note warn"><b>حدود</b><p>تخمين الطوق (Thorne) غير مبرهن عامًا، ويبقى تقريبيًا للحلقات. الرقم قريب من «قوة بلانك» 1.21×10⁴⁴ N مقسومة على 4π.</p></div>
+</div>
+</details>
+
+<details class="proof">
+<summary>3. الحلقة المتوازنة تحقق شرط الطاقة الصفري <span class="badge b-ok">جبري</span><span class="badge b-num">عددي</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> مبرهنة بنروز تعمل إذا كانت المادة «عادية»: لا تعطي طاقة سالبة لأي شعاع ضوء. نتحقق أن مادة حلقتنا عادية بهذا المعنى.</div>
+<ol>
+<li>نأخذ شعاعًا ضوئيًا <span class="m">k = (1, n̂)</span> ومسقطه على اتجاه الحلقة <span class="m">n ∈ [−1, 1]</span>.</li>
+<li><span class="m">u·k = γ(−1 + v n)</span> و<span class="m">t·k = γ(n − v)</span>.</li>
+<li>الشرط المطلوب:<div class="eq">T<sub>μν</sub>k<sup>μ</sup>k<sup>ν</sup> = γ² [ U(1−vn)² − T(n−v)² ] ≥ 0</div></li>
+<li><b>ضرورة U ≥ T:</b> عند n = 1 يصبح الطرف γ²(1−v)²(U−T). فلا بد من U ≥ T.</li>
+<li><b>الكفاية عند التوازن</b> (v² = T/U):<div class="eq">U[(1−vn) − v(n−v)]·[(1−vn) + v(n−v)] = U(1 − 2vn + v²)(1 − v²)</div></li>
+<li>وبما أن <span class="m">1 − 2vn + v² ≥ (1−v)² &gt; 0</span> لكل <span class="m">|n| ≤ 1</span> و<span class="m">v &lt; 1</span>، يكون الطرف موجبًا دائمًا.</li>
+</ol>
+<div class="note"><b>النتيجة</b><p>حلقة متوازنة بمادة عادية تحقق NEC تلقائيًا. بالتالي، إذا تشكل سطح محتجز حولها في زمكان فيه سطح كوشي شامل، تنطبق مبرهنة بنروز (1965) ويكون التفرد حتميًا. المخرج الوحيد هو التخلي عن سطح كوشي، أي أن يظهر أفق داخلي. وهذا ما يفعله النموذج في المسألة 5. جرّب الشرط في صفحة المختبر.</p></div>
+</div>
+</details>
+
+<details class="proof">
+<summary>4. لماذا يشبه تفرد شفارتسشيلد سيجارًا؟ <span class="badge b-ok">جبري</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> داخل الأفق، الجسم يسقط حتمًا نحو المركز. نحسب كيف تتغير الأبعاد بدلالة الزمن المتبقي.</div>
+<ol>
+<li>داخل الأفق (r &lt; 2M):<div class="eq">ds² = −dr²/(2M/r − 1) + (2M/r − 1) dt² + r² dΩ²</div></li>
+<li>قرب r → 0 يكون <span class="m">2M/r ≫ 1</span>، فالزمن الذاتي: <div class="eq">τ = ∫ dr/√(2M/r−1) ≈ (2/3) r<sup>3/2</sup> / √(2M)  ⇒  r ∝ τ<sup>2/3</sup></div></li>
+<li>طول الاتجاه t: <span class="m">√(g<sub>tt</sub>) = √(2M/r) ∝ r<sup>−1/2</sup> ∝ τ<sup>−1/3</sup></span> (يتمدد).</li>
+<li>الاتجاهان الزاويان: <span class="m">r ∝ τ<sup>2/3</sup></span> (ينسحقان).</li>
+<li>أسس كاسنر <b>(−1/3, 2/3, 2/3)</b>. نتحقق من شروط كاسنر:<div class="eq">Σp = −1/3 + 2/3 + 2/3 = 1 ,  Σp² = 1/9 + 4/9 + 4/9 = 1</div></li>
+<li>الحجم ∝ τ<sup>−1/3+4/3</sup> = τ، فيتلاشى عند التفرد.</li>
+</ol>
+</div>
+</details>
+
+<details class="proof">
+<summary>5. القلب المنتظم لهايوارد: انحناء منتهٍ <span class="badge b-ok">جبري</span><span class="badge b-num">عددي</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> نستبدل «نقطة» الكتلة بنواة تكون فيها الكثافة ثابتة ومحدودة. نثبت أن الانحناء حينها لا يصير لانهائيًا.</div>
+<ol>
+<li>المترية: <span class="m">f(r) = 1 − 2m(r)/r</span> مع <span class="m">m(r) = M r³/(r³ + 2Mℓ²)</span>.</li>
+<li>قرب r → 0: <span class="m">m ≈ r³/(2ℓ²)</span> فيكون <span class="m">f ≈ 1 − r²/ℓ²</span>. هذا قلب دي سيتر بثابت <span class="m">Λ = 3/ℓ²</span>.</li>
+<li>ثابت كريتشمان لأي f(r):<div class="eq">K = f″² + 4f′²/r² + 4(1−f)²/r⁴</div></li>
+<li>اختبار على شفارتسشيلد <span class="m">f = 1 − 2M/r</span>: <span class="m">f′² = 4M²/r⁴</span> و<span class="m">f″² = 16M²/r⁶</span> و<span class="m">(1−f)² = 4M²/r²</span> فينتج <b>K = 48M²/r⁶ → ∞</b>. الحساب العددي أعطى 48.0000002.</li>
+<li>على القلب <span class="m">f = 1 − r²/ℓ²</span>: <span class="m">f″ = −2/ℓ²</span> و<span class="m">f′ = −2r/ℓ²</span> و<span class="m">1−f = r²/ℓ²</span>:<div class="eq">K = 4/ℓ⁴ + 16/ℓ⁴ + 4/ℓ⁴ = <b>24/ℓ⁴</b></div> منتهٍ.</li>
+<li>الأفقان: <span class="m">f = 0 ⇔ r³ − 2Mr² + 2Mℓ² = 0</span>. للقيم الصغيرة من ℓ:<div class="eq">r₊ ≈ 2M − ℓ²/(2M) ,  r₋ ≈ ℓ</div></li>
+<li>أصغر قيمة لـ f عند <span class="m">r = 4M/3</span>. الأفقان يوجدان فقط إذا <span class="m">ℓ² &lt; 16M²/27</span>، أي <span class="m">ℓ &lt; 4M/(3√3) ≈ 0.77M</span>.</li>
+<li>الكثافة: <span class="m">ρ = m′/(4πr²)</span> فتكون <span class="m">ρ(0) = 3/(8πℓ²)</span>. شرط NEC (ρ + p<sub>t</sub> ≥ 0) محقق في كل نقطة فحصناها (صفر انتهاكات)، وشرط SEC منتهك قرب النواة (−23.1 عند r = 0.05 في الوحدات المستخدمة).</li>
+</ol>
+<div class="note"><b>ربط بالحلقة (استدلال)</b><p>حلقة عند عتبة الطوق فيها <span class="m">M = R/2</span>. متوسط الكثافة في الكرة هو <span class="m">3/(8πR²)</span>، وهو نفسه كثافة قلب دي سيتر عند <span class="m">ℓ = R</span>. فاقترحنا أن ℓ هو نصف قطر الحلقة. هذه مطابقة، وليست اشتقاقًا من معادلة حالة.</p></div>
+</div>
+</details>
+
+<details class="proof">
+<summary>6. أطول زمن للسقوط داخل الأفق: π·GM/c³ <span class="badge b-ok">جبري</span></summary>
+<div class="body">
+<div class="plain"><b>بكلمات بسيطة:</b> لو سقطت من الأفق نحو المركز بلا محركات، كم تعيش؟ الجواب يتناسب مع الكتلة فقط.</div>
+<ol>
+<li>سقوط شعاعي من السكون عند الأفق (E = 0): <span class="m">(dr/dτ)² = 2M/r − 1</span>.</li>
+<li><div class="eq">τ = ∫<sub>0</sub><sup>2M</sup> dr / √(2M/r − 1)</div></li>
+<li>نعوّض <span class="m">r = 2M sin²η</span> فيكون <span class="m">dr = 4M sinη cosη dη</span> و<span class="m">√(2M/r−1) = cotη</span>:<div class="eq">τ = 4M ∫<sub>0</sub><sup>π/2</sup> sin²η dη = 4M · π/4 = <b>πM</b></div></li>
+<li>بالوحدات العادية: <span class="m">τ<sub>max</sub> = π G M / c³ ≈ 1.547×10⁻⁵ s × (M/M☉)</span>.</li>
+<li>لثقب بـ 4.3 مليون كتلة شمسية: <b>≈ 66 ثانية</b>. ولثقب بـ 10 كتل شمسية: ≈ 0.15 ميلي ثانية.</li>
+</ol>
+</div>
+</details>
+
+      <span class="eyebrow" style="margin-top:36px">سجل الفحص العددي</span>
+      <h2>ما الذي شغّلناه فعلًا</h2>
+      <div class="tablewrap rv">
+        <table>
+          <thead><tr><th>الفحص</th><th>النتيجة</th></tr></thead>
+          <tbody>
+            <tr><td>T<sup>φφ</sup> عند v² = T/U</td><td>0 ضمن 10⁻¹⁵</td></tr>
+            <tr><td>T<sup>tt</sup> − (U+T) عند التوازن</td><td>أقل من 10⁻¹³</td></tr>
+            <tr><td>K لشفارتسشيلد عند r = M</td><td>48.0000002 (المتوقع 48)</td></tr>
+            <tr><td>K عند r = 0.02 مع ℓ = 0.1</td><td>2.393×10⁵ مقابل 24/ℓ⁴ = 2.400×10⁵</td></tr>
+            <tr><td>ρ(0) مقابل 3/(8πℓ²)</td><td>11.93662 = 11.93662</td></tr>
+            <tr><td>الأفقان لـ ℓ = 0.1</td><td>r₋ = 0.1027 و r₊ = 1.99498 (المتوقع 1.99500)</td></tr>
+            <tr><td>NEC على الشبكة r ∈ (0, 8]</td><td>0 انتهاك</td></tr>
+            <tr><td>زمن السقوط من r₊ حتى نقطة الانعطاف</td><td>منتهٍ (2.06 بوحدات M)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+</body>
+</html>

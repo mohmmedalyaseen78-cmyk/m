@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحلقة — ما وراء النقطة</title>
+<meta name="description" content="ثقب كير ثلاثي الأبعاد، وحلقة تحاول أن تتوازن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="ring">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">المحطة 4</span>
+    <h1>ماذا لو كان المركز <span class="hl">حلقة؟</span></h1>
+    <p class="lead">النقطة تعني كثافة لا نهائية. الحلقة توزّع الكتلة على طول، فتخفف المشكلة. هل تستطيع الطبيعة أن تعمل هكذا؟</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">محاكي 1</span>
+      <h2>حلقة كير: الدليل الوحيد الدقيق</h2>
+      <p>عندما يدور الثقب الأسود، يتحول تفرده من نقطة إلى حلقة نصف قطرها <span class="m">a = J/Mc</span>. حرّك الماوس لتدور الصورة، وغيّر سرعة الدوران. السطح الأزرق هو الأفق، والبرتقالي الخافت هو الحيّز الذي يجرّ فيه الدوران كل شيء.</p>
+      <div class="sim rv">
+        <canvas id="kerr" aria-label="حلقة كير داخل أفق الحدث وحيّز الجر"></canvas>
+        <div class="readout">
+          <div>الدوران a / M<b id="k-a">0.60</b></div>
+          <div>نصف قطر الحلقة<b id="k-ring">0.60</b></div>
+          <div>الأفق الخارجي r₊ / M<b id="k-rp">1.800</b></div>
+          <div>نصف قطر الأفق الاستوائي<b id="k-re">1.897</b></div>
+        </div>
+        <div class="ctl">
+          <label for="spin">سرعة الدوران <input id="spin" type="range" min="0" max="1" step=".01" value=".6"></label>
+        </div>
+        <p class="cap">إحداثيات كير–شيلد بوحدات M = 1. الحلقة دائمًا داخل الأفق. عند الدوران الأقصى (a = 1) تلتصق بالحدّ. الأفق مفلطح قليلًا عند القطبين.</p>
+      </div>
+      <div class="note"><b>لماذا هذا مهم؟</b><p>هذا حل رياضي دقيق لمعادلات أينشتاين فيه تفرد خطي حقيقي. لكنه مثالي: ثقب أسود حقيقي ستتغير داخله الأمور بفعل المادة الساقطة.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">محاكي 2</span>
+      <h2>هل تقف الحلقة بنفسها؟</h2>
+      <p>حلقة من وتر تحمل تيارًا تدور حولها الشحنات بسرعة v. هناك قوتان: الشدّ الداخلي (أحمر) يحاول أن يقلّصها، والاندفاع الدائري (أخضر) يحاول أن يوسّعها. عند سرعة محددة فقط يتساويان. في هذا المثال نسبة الشدّ إلى الطاقة T/U = 0.36.</p>
+      <div class="sim rv">
+        <canvas id="vorton" class="short" aria-label="حلقة تحمل تيارًا مع سهمي الشدّ والاندفاع"></canvas>
+        <div class="ctl">
+          <label for="vel">سرعة التيار <input id="vel" type="range" min="0" max=".95" step=".01" value=".6"><output id="vel-o">0.60 c</output></label>
+          <button class="btn" id="vel-reset" type="button">إعادة</button>
+          <span id="vel-msg" style="color:var(--accent);font-weight:700"></span>
+        </div>
+        <p class="cap">رسم توضيحي: يبيّن اتجاه التغير فقط، لا الزمن الحقيقي. الشرط الدقيق للتوازن: v² = T/U (انظر البراهين، المسألة الأولى).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">من أين جاءت الفكرة</span>
+      <h2>ثلاثة خيوط تلتقي</h2>
+      <div class="grid rv">
+        <div class="card" style="--cc:#4cc9f0"><h3>حلقة كير (1963)</h3><p>تفرد حلقي دقيق في الثقب الدوّار.</p></div>
+        <div class="card" style="--cc:#b5f23d"><h3>الفورتونات (1988)</h3><p>حلقات من أوتار كونية تحمل تيارًا وتتوازن بالدوران.</p></div>
+        <div class="card" style="--cc:#ffb547"><h3>قرص إسرائيل (1970)</h3><p>مصدر حلقة كير يحتاج مادة بكثافة سالبة. وهنا العقبة.</p></div>
+      </div>
+      <div class="note warn"><b>العقبات</b>
+        <p>1) داخل أفق ثقب غير دوّار لا يمكن لحلقة أن تبقى ساكنة، لأن نصف القطر يصبح «زمنًا».</p>
+        <p>2) الخط الرفيع جدًا لا يصلح مصدرًا في النسبية العامة، فلا بد من سماكة.</p>
+        <p>3) الأفق الداخلي في كير غير مستقر وفق دراسات بويسون وإسرائيل.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+<script src="js/ring.js" defer></script>
+</body>
+</html>

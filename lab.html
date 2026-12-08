@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المختبر — ما وراء النقطة</title>
+<meta name="description" content="ثلاث محاكيات: الكتلة والأفق، والقلب المنتظم، وشرط الطاقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lab">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">المحطة 6</span>
+    <h1>المختبر: <span class="hl">غيّر الأرقام</span></h1>
+    <p class="lead">ثلاث تجارب تعيد حسابات البراهين مباشرة في متصفحك.</p>
+  </div>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+      <span class="eyebrow">تجربة 1</span>
+      <h2>الكتلة، الأفق، والزمن</h2>
+      <p>اختر كتلة ثقب أسود. ستعرف نصف قطر أفقه، وكم تعيش لو سقطت فيه. ثم اختر نصف قطر حلقة لتعرف الكتلة التي تجعلها ثقبًا أسود.</p>
+      <div class="sim rv">
+        <div class="ctl">
+          <label for="lm">الكتلة <input id="lm" type="range" min="0" max="10" step=".01" value="6.63"><output id="lm-o"></output></label>
+        </div>
+        <div class="ctl" style="border-top:0;padding-top:0">
+          <button class="btn" type="button" data-m="0">الشمس</button>
+          <button class="btn" type="button" data-m="1">نجم 10×</button>
+          <button class="btn" type="button" data-m="6.63">Sgr A*</button>
+          <button class="btn" type="button" data-m="9.81">M87*</button>
+        </div>
+        <div class="readout">
+          <div>نصف قطر الأفق<b id="o-rs"></b></div>
+          <div>أطول زمن داخل الأفق<b id="o-tau"></b></div>
+        </div>
+        <div class="ctl">
+          <label for="lr">نصف قطر حلقة <input id="lr" type="range" min="-1" max="10" step=".01" value="3"><output id="lr-o"></output></label>
+        </div>
+        <div class="readout">
+          <div>الكتلة التي تجعلها ثقبًا أسود<b id="o-mneed"></b></div>
+          <div>الكثافة الخطية المطلوبة U + T<b>9.63 × 10⁴² N</b></div>
+        </div>
+        <p class="cap">r<sub>s</sub> = 2.9532 km × (M/M☉) ، τ<sub>max</sub> = 1.5474×10⁻⁵ s × (M/M☉). الكثافة الخطية ثابتة لا تعتمد على حجم الحلقة، كما في المسألة 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">تجربة 2</span>
+      <h2>نقطة تنفجر أم قلب يستقر؟</h2>
+      <p>الخط الأحمر هو شفارتسشيلد: الانحناء ينفجر نحو اللانهاية عند المركز. الخط الوردي هو هايوارد: يتوقف عند قيمة محدودة. غيّر ℓ (وهو «حجم» القلب).</p>
+      <div class="sim rv">
+        <div class="pair">
+          <canvas id="hf" class="short" aria-label="منحنى f(r) لهايوارد وشفارتسشيلد"></canvas>
+          <canvas id="hk" class="short" aria-label="منحنى الانحناء K لهايوارد وشفارتسشيلد بمقياس لوغاريتمي"></canvas>
+        </div>
+        <div class="readout">
+          <div>الأفق الخارجي<b id="o-hp"></b></div>
+          <div>الأفق الداخلي<b id="o-hm"></b></div>
+          <div>أقصى انحناء في القلب 24/ℓ⁴<b id="o-kc"></b></div>
+        </div>
+        <div class="ctl">
+          <label for="ell">ℓ <input id="ell" type="range" min=".05" max=".9" step=".01" value=".3"><output id="ell-o"></output></label>
+        </div>
+        <p class="cap">M = 1. فوق ℓ ≈ 0.77 تختفي الأفقان فيصبح جسمًا بلا أفق. المنحنى الأيمن بمقياس لوغاريتمي، ومقصوص عند 10⁸.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">تجربة 3</span>
+      <h2>هل المادة «عادية»؟</h2>
+      <p>الدالة الظاهرة هي طاقة الحلقة كما يراها شعاع ضوء من كل اتجاه. إن نزلت تحت الصفر (المنطقة الحمراء) فالمادة غريبة وتنكسر مبرهنة بنروز. اضغط «ضبط على التوازن» لترى أنها لا تنزل أبدًا.</p>
+      <div class="sim rv">
+        <canvas id="nec" class="short" aria-label="طاقة الحلقة كما يراها شعاع ضوء بحسب الاتجاه"></canvas>
+        <div class="ctl">
+          <label for="tu">T / U <input id="tu" type="range" min=".1" max="1.6" step=".01" value=".36"><output id="tu-o"></output></label>
+          <label for="vv">v <input id="vv" type="range" min="0" max=".99" step=".01" value=".6"><output id="vv-o"></output></label>
+          <button class="btn" id="nec-eq" type="button">ضبط على التوازن</button>
+        </div>
+        <p class="cap" style="font-weight:700" id="nec-msg"></p>
+        <p class="cap">الدالة: U(1−vn)² − T(n−v)² عند U = 1. انظر المسألة 3.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+<script src="js/lab.js" defer></script>
+</body>
+</html>

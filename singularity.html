@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التفرد — ما وراء النقطة</title>
+<meta name="description" content="ما هو التفرد؟ وكيف تتحول كرة إلى سيجار عند الاقتراب منه؟">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="singularity">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">المحطة 3</span>
+    <h1>التفرد ليس <span class="hl">شيئًا</span>، بل حدّ</h1>
+    <p class="lead">الكلمة توحي بجسم صغير جدًا في المركز. لكن التعريف الرياضي مختلف، وهذا الاختلاف هو بوابة فكرتنا.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">التعريف</span>
+      <h2>طريق ينتهي عند حافة</h2>
+      <p>تخيل جسيمة تسقط بحرية، وتتبع في الزمكان أقصر مسار ممكن (يسمى مسارًا جيوديسيًا). في الزمكان الطبيعي يمكنها الاستمرار إلى الأبد. لكن في الثقب الأسود تصل بعد زمن <b>منتهٍ</b> إلى نقطة لا تستطيع النظرية أن تكمل بعدها.</p>
+      <p>هذا هو «عدم اكتمال المسارات»، وهو التعريف المعتمد للتفرد. هو يقول إن الخريطة انتهت، ولا يقول ما الذي يوجد على الحافة.</p>
+      <div class="note"><b>مهم</b><p>لذلك سؤالنا ليس «أين النقطة؟». سؤالنا: هل توجد بنية ممتدة، كخط أو حلقة، تحل محل النقطة وتبقي المسارات مكتملة؟</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">أربعة أنواع</span>
+      <h2>التفرد لا يأتي بشكل واحد</h2>
+      <div class="grid rv">
+        <div class="card" style="--cc:#ff5a6e"><h3>نقطي</h3><p>الصورة الشائعة: كل شيء عند r = 0. مبسّطة جدًا.</p><span class="tag">تقريب</span></div>
+        <div class="card" style="--cc:#ffb547"><h3>خطي فضائي</h3><p>الشكل الحقيقي داخل شفارتسشيلد: يمتد في اتجاه واحد وينسحق في اتجاهين. وهو «لحظة»، ليس مكانًا.</p><span class="tag">مثبت</span></div>
+        <div class="card" style="--cc:#4cc9f0"><h3>حلقي زمني</h3><p>في ثقب كير: حلقة موجودة «في مكان» وعبر الزمن، ويمكن نظريًا عبورها.</p><span class="tag">مثبت رياضيًا</span></div>
+        <div class="card" style="--cc:#b5f23d"><h3>متذبذب</h3><p>وصف BKL: قرب التفرد تتبدل اتجاهات التمدد والانسحاق بلا نهاية.</p><span class="tag">فرضية</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">محاكي</span>
+      <h2>كيف يتحول الجسم إلى سيجار؟</h2>
+      <p>الدائرة المنقطة هي كرة من الجسيمات لحظة عبور الأفق. اتركها تسقط. المسافة الأفقية (اتجاه السقوط) تتمدد، والاتجاهان الآخران ينسحقان. لاحظ أن الحجم الكلي يتناقص.</p>
+      <div class="sim rv">
+        <canvas id="cigar" aria-label="كرة من الجسيمات تتمدد في اتجاه وتنسحق في اتجاه عند الاقتراب من التفرد"></canvas>
+        <div class="readout">
+          <div>الزمن المتبقي قبل التفرد<b id="o-tau">100%</b></div>
+          <div>التمدد في اتجاه السقوط<b id="o-stretch">×1.00</b></div>
+          <div>الانسحاق العرضي<b id="o-squeeze">×1.000</b></div>
+          <div>الحجم الكلي<b id="o-vol">×1.000</b></div>
+        </div>
+        <div class="ctl">
+          <button class="btn primary" type="button" id="tauPlay">إيقاف</button>
+          <label for="tau">اسحب بنفسك <input id="tau" type="range" min="0" max="1" step=".001" value="0"></label>
+        </div>
+        <p class="cap">مبني على هندسة كاسنر قرب r → 0 في شفارتسشيلد. الأسس المستخدمة: التمدد τ<sup>−1/3</sup>، والانسحاق τ<sup>2/3</sup>. البرهان في صفحة البراهين.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">معلومة غريبة</span>
+      <h2>شفارتسشيلد نفسه «قضيب» في إحداثيات أخرى</h2>
+      <p>في الإحداثيات التي وضعها هيرمان فايل، يظهر ثقب شفارتسشيلد كأنه قضيب منتظم طوله 2M. أي أن الصورة الخطية ليست غريبة عن النسبية العامة، لكنها وصف هندسي، وليست دليلًا على وجود خيط فعلي.</p>
+      <div class="note warn"><b>تنبيه</b><p>خلط التعبير الرياضي بالوجود الفيزيائي هو الخطأ الأشيع. لهذا خصصنا صفحة «الحكم» لتصنيف كل ادعاء.</p></div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+<script src="js/singularity.js" defer></script>
+</body>
+</html>

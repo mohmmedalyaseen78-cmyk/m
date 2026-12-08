@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ما وراء النقطة</title>
+<meta name="description" content="رحلة تفاعلية لشخص لم يدرس الفيزياء: هل مركز الثقب الأسود نقطة، أم خيط، أم حلقة؟">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<main>
+  <div class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <span class="eyebrow">فكرة بحثية مفتوحة للجميع</span>
+      <h1>مركز الثقب الأسود:<br><span class="hl">نقطة… أم خيط؟</span></h1>
+      <p class="lead">لا تحتاج أي خلفية في الفيزياء. حرّك الماوس أو إصبعك وشاهد الزمكان ينحني حول كتلة. ثم تابع الرحلة من نيوتن إلى سؤال لم يُحسم: ماذا يوجد فعلًا في المركز؟</p>
+      <div class="row">
+        <a class="btn primary" href="basics.html">ابدأ من الصفر</a>
+        <a class="btn" href="verdict.html">اقفز إلى النتيجة</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">الفكرة</span>
+      <h2>ثلاثة احتمالات لمركز الثقب الأسود</h2>
+      <p class="lead">المعادلات الكلاسيكية تقول إن كل الكتلة تنضغط في نقطة بلا حجم. هذا يعني كثافة لا نهائية، والمعادلات نفسها تتوقف عن العمل هناك. فاقترحنا اختبار بدائل.</p>
+      <div class="grid w3 three rv">
+        <div class="card" style="--cc:#ff5a6e">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="60" r="4" fill="#ff5a6e"><animate attributeName="r" values="3;7;3" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="100" cy="60" r="16" fill="none" stroke="#ff5a6e" stroke-opacity=".3"><animate attributeName="r" values="8;30;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/></circle></svg>
+          <h3>نقطة</h3>
+          <p>الصورة التقليدية. بلا امتداد، وبكثافة لا نهائية. هنا تنتهي صلاحية النظرية.</p>
+          <span class="tag">كلاسيكي</span>
+        </div>
+        <div class="card" style="--cc:#ffb547">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="60" rx="70" ry="5" fill="#ffb547" fill-opacity=".25" stroke="#ffb547"><animate attributeName="rx" values="70;48;70" dur="3s" repeatCount="indefinite"/></ellipse></svg>
+          <h3>خط</h3>
+          <p>داخل الثقب الأسود العادي، المركز يتمدد في اتجاه واحد وينسحق في اتجاهين، فيشبه سيجارًا. هذا مثبت رياضيًا.</p>
+          <span class="tag">معروف</span>
+        </div>
+        <div class="card" style="--cc:#4cc9f0">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="60" rx="52" ry="18" fill="none" stroke="#4cc9f0" stroke-width="3"/><circle r="4" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite" path="M152,60 A52,18 0 1 1 48,60 A52,18 0 1 1 152,60"/></circle></svg>
+          <h3>حلقة</h3>
+          <p>في الثقب الأسود الدوّار (كير)، التفرد حلقة حقيقية يمكن، من حيث المبدأ، المرور من وسطها.</p>
+          <span class="tag">فكرتنا</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">الرحلة</span>
+      <h2>سبع محطات، لكل واحدة لون</h2>
+      <div class="grid w3 rv">
+        <a class="card" href="basics.html" style="--cc:#2ee6c5"><span class="stepno">1</span><h3>الأساسيات</h3><p>الجاذبية، الأفق، والتفرد بلا رياضيات.</p><span class="tag">محاكي</span></a>
+        <a class="card" href="history.html" style="--cc:#ffb547"><span class="stepno">2</span><h3>التاريخ</h3><p>من «النجوم المظلمة» عام 1783 إلى صورة ثقب أسود عام 2019.</p><span class="tag">خط زمني</span></a>
+        <a class="card" href="singularity.html" style="--cc:#ff5a6e"><span class="stepno">3</span><h3>التفرد</h3><p>ما هو بالضبط؟ شاهد كرة تتحول إلى سيجار.</p><span class="tag">محاكي</span></a>
+        <a class="card" href="ring.html" style="--cc:#4cc9f0"><span class="stepno">4</span><h3>الحلقة</h3><p>ثقب كير ثلاثي الأبعاد، وحلقة تحاول أن تقف بتوازن.</p><span class="tag">محاكيان</span></a>
+        <a class="card" href="proofs.html" style="--cc:#b5f23d"><span class="stepno">5</span><h3>البراهين</h3><p>ست مسائل مشتقة خطوة بخطوة مع شرح مبسط.</p><span class="tag">رياضيات</span></a>
+        <a class="card" href="lab.html" style="--cc:#f15bb5"><span class="stepno">6</span><h3>المختبر</h3><p>غيّر الكتلة والأرقام وانظر ماذا يتغير.</p><span class="tag">3 محاكيات</span></a>
+        <a class="card" href="verdict.html" style="--cc:#f2e9c9"><span class="stepno">7</span><h3>الحكم</h3><p>ما الذي ثبت وما الذي لم يثبت، بصراحة.</p><span class="tag">الخلاصة</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">أرقام من البحث</span>
+      <h2>أربعة أرقام حسبناها</h2>
+      <div class="grid rv">
+        <div class="card stat" style="--cc:#4cc9f0"><b>9.6×10⁴² N</b><span>أقل شدّ (U+T) لتصبح حلقة ثقبًا أسود. لا يعتمد على حجمها.</span></div>
+        <div class="card stat" style="--cc:#f15bb5"><b>24 / ℓ⁴</b><span>أعلى انحناء داخل قلب منتظم. رقم منتهٍ بدل اللانهاية.</span></div>
+        <div class="card stat" style="--cc:#ffb547"><b>π·GM/c³</b><span>أطول زمن يعيشه جسم يسقط داخل ثقب أسود غير دوّار.</span></div>
+        <div class="card stat" style="--cc:#ff5a6e"><b>≈ 66 s</b><span>هذا الزمن لثقب Sgr A* في مركز مجرتنا (4.3 مليون كتلة شمسية).</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
+</body>
+</html>
