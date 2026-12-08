@@ -8,7 +8,194 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Reem+Kufi:wght@500;700&family=STIX+Two+Text:ital@0;1&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<style>
+/* ما وراء النقطة — نظام التصميم: خلفية فضائية داكنة، ولكل صفحة لون خاص بها */
+:root{
+  --bg:#07070d; --fg:#ecebf5; --mute:#a3a1bd; --line:rgba(255,255,255,.1);
+  --card:rgba(255,255,255,.04);
+  --accent:#9b8cff; --accent-rgb:155,140,255;
+  --font-body:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --font-display:"Reem Kufi","Cairo",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --font-math:"STIX Two Text","Cambria Math",Georgia,serif;
+  color-scheme:dark;
+}
+body.p-basics{--accent:#2ee6c5;--accent-rgb:46,230,197}
+body.p-history{--accent:#ffb547;--accent-rgb:255,181,71}
+body.p-singularity{--accent:#ff5a6e;--accent-rgb:255,90,110}
+body.p-ring{--accent:#4cc9f0;--accent-rgb:76,201,240}
+body.p-proofs{--accent:#b5f23d;--accent-rgb:181,242,61}
+body.p-lab{--accent:#f15bb5;--accent-rgb:241,91,181}
+body.p-verdict{--accent:#f2e9c9;--accent-rgb:242,233,201}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.9 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(720px circle at var(--mx,70%) var(--my,15%),rgba(var(--accent-rgb),.14),transparent 62%),
+  radial-gradient(900px circle at 8% 100%,rgba(var(--accent-rgb),.07),transparent 60%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+
+/* الرأس */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px max(16px,3vw);
+  background:rgba(7,7,13,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:700 21px var(--font-display);color:var(--fg);text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#000 36%,var(--accent) 40% 64%,transparent 68%);box-shadow:0 0 16px var(--accent)}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto;min-width:0}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{padding:5px 13px;border-radius:99px;color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.top nav a:hover{color:var(--fg);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.top nav a[aria-current]{color:#06060a;background:var(--c);font-weight:700}
+
+/* التخطيط */
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:16px}
+section{padding-block:clamp(36px,6vw,72px)}
+.eyebrow{display:inline-block;font:600 13px var(--font-body);letter-spacing:.14em;color:var(--accent);margin-bottom:10px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6.2vw,4.3rem);font-weight:700}
+h2{font-size:clamp(1.65rem,3.6vw,2.5rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--mute);max-width:60ch}
+.phero{padding-block:clamp(48px,9vw,110px) 12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid.w3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.hl{color:var(--accent)}
+
+/* البطاقات */
+.card{--cc:var(--accent);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;
+  transition:transform .3s,border-color .3s}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--cx,50%) var(--cy,0%),color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%)}
+.card:hover{border-color:color-mix(in srgb,var(--cc) 55%,transparent)}
+.card:hover::after{opacity:1}
+a.card{display:block;color:inherit;text-decoration:none}
+a.card:hover{transform:translateY(-4px)}
+.card h3{color:var(--cc)}
+.card p{color:var(--mute);margin-bottom:.6em;font-size:16px}
+.card .tag{display:inline-block;font-size:13px;padding:2px 11px;border-radius:99px;background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--cc);margin-inline-end:6px}
+.stepno{font:700 .95rem var(--font-mono);color:var(--cc);direction:ltr;display:inline-block;margin-bottom:6px}
+
+/* معادلات */
+.eq{direction:ltr;text-align:center;font:italic 1.3rem/2 var(--font-math);padding:12px 18px;margin:14px 0;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);border-radius:14px;overflow-x:auto;color:#fff}
+.eq b,.m b{font-style:normal;color:var(--accent)}
+.eq .n{font:400 .78em var(--font-body);color:var(--mute);margin-inline:12px}
+.m{direction:ltr;unicode-bidi:isolate;font:italic 1.05em var(--font-math);white-space:nowrap}
+sup,sub{line-height:0}
+
+/* ملاحظات وشارات */
+.note{border-radius:14px;padding:14px 18px;margin:18px 0;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+.note>b:first-child{display:inline-block;margin-inline-end:8px;padding:0 10px;border-radius:99px;font-size:13px;color:#06060a;background:var(--accent)}
+.note p:last-child{margin-bottom:0}
+.note.warn{--w:#ffb547;background:color-mix(in srgb,var(--w) 9%,transparent);border-color:color-mix(in srgb,var(--w) 30%,transparent)}
+.note.warn>b:first-child{background:var(--w)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 12px;border-radius:99px;white-space:nowrap}
+.b-ok{background:rgba(181,242,61,.16);color:#b5f23d}
+.b-num{background:rgba(76,201,240,.16);color:#4cc9f0}
+.b-heur{background:rgba(255,181,71,.16);color:#ffb547}
+.b-no{background:rgba(255,90,110,.16);color:#ff7a8a}
+
+/* أزرار وأدوات التحكم */
+.btn{font:600 15px var(--font-body);cursor:pointer;color:var(--fg);padding:8px 18px;border-radius:99px;text-decoration:none;display:inline-block;
+  border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);transition:background .2s,transform .2s}
+.btn:hover{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.btn.primary{background:var(--accent);color:#06060a;border-color:transparent;font-weight:800}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input[type=range]{accent-color:var(--accent);width:min(220px,60vw);cursor:pointer}
+
+/* المحاكيات */
+.sim{border:1px solid var(--line);border-radius:20px;background:rgba(5,5,10,.62);overflow:hidden;margin-block:18px}
+.sim canvas{display:block;width:100%;height:clamp(270px,52vw,440px);touch-action:pan-y;cursor:crosshair}
+.sim canvas.short{height:clamp(220px,40vw,320px)}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.ctl label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+.ctl output{font:600 14px var(--font-mono);color:var(--accent);direction:ltr;min-width:3.5em;display:inline-block;white-space:nowrap}
+.ctl label{flex-wrap:wrap}
+.sim .cap{padding:10px 18px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin:0;max-width:none}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.readout{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:14px 18px;border-top:1px solid var(--line)}
+.readout div{font-size:13px;color:var(--mute);line-height:1.5}
+.readout b{display:block;font:600 1.15rem var(--font-mono);color:var(--accent);direction:ltr;text-align:start;overflow-wrap:anywhere}
+
+/* الجداول */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{padding:11px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--accent);background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+
+/* الإثباتات */
+details.proof{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-block:14px;overflow:hidden}
+details.proof>summary{cursor:pointer;list-style:none;padding:18px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:700 1.15rem var(--font-display)}
+details.proof>summary::-webkit-details-marker{display:none}
+details.proof>summary::before{content:"+";font:600 1.4rem var(--font-mono);color:var(--accent);width:1.2em;transition:transform .25s}
+details.proof[open]>summary::before{transform:rotate(45deg)}
+details.proof .body{padding:0 22px 20px}
+details.proof ol{padding-inline-start:1.3em;margin:0}
+details.proof li{margin-bottom:.9em;padding-inline-start:.3em}
+details.proof li::marker{color:var(--accent);font-family:var(--font-mono)}
+.plain{background:rgba(255,255,255,.04);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.plain b{color:var(--accent)}
+
+/* الخط الزمني */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:18px}
+.chip{font:600 14px var(--font-body);cursor:pointer;color:var(--mute);background:transparent;border:1px solid var(--line);padding:5px 15px;border-radius:99px}
+.chip[aria-pressed=true]{color:#06060a;background:var(--accent);border-color:transparent}
+.yearbar{position:sticky;top:58px;z-index:20;padding:8px 0;pointer-events:none}
+.yearbar span{display:inline-block;font:700 clamp(2.2rem,6vw,3.6rem)/1 var(--font-mono);color:var(--accent);direction:ltr;text-shadow:0 0 30px rgba(var(--accent-rgb),.5);
+  background:linear-gradient(90deg,rgba(7,7,13,.8),rgba(7,7,13,.8));padding:2px 14px;border-radius:12px;backdrop-filter:blur(6px)}
+.tl{position:relative;display:grid;gap:20px;padding-inline-start:34px;border-inline-start:2px solid var(--line);margin-top:10px}
+.tl::after{content:"";position:absolute;inset-inline-start:-2px;top:0;width:2px;height:var(--prog,0%);background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.ev{--cc:#ffb547;position:relative}
+.ev[data-cat=obs]{--cc:#4cc9f0}.ev[data-cat=sing]{--cc:#ff5a6e}.ev[data-cat=idea]{--cc:#b5f23d}
+.ev::before{content:"";position:absolute;inset-inline-start:-42px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cc);transition:all .3s;z-index:1}
+.ev.on::before{background:var(--cc);box-shadow:0 0 16px var(--cc)}
+.ev .card{--cc:inherit}
+.ev .yr{font:700 1rem var(--font-mono);color:var(--cc);direction:ltr;display:inline-block}
+.ev h3{margin:.1em 0 .3em;color:var(--fg)}
+.ev .rel{font-size:14px;color:var(--cc);margin:0}
+
+/* الرئيسية */
+.hero{position:relative;min-height:min(84vh,700px);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-inner{text-align:center;padding:60px 16px;pointer-events:none}
+.hero-inner p{margin-inline:auto}
+.hero-inner a{pointer-events:auto}
+.hero h1{text-shadow:0 2px 30px rgba(7,7,13,.9)}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.stat b{display:block;font:700 1.7rem var(--font-mono);direction:ltr;color:var(--cc);margin-bottom:4px;text-align:start}
+.stat span{color:var(--mute);font-size:15px}
+.three svg{width:100%;height:120px;display:block;margin-bottom:8px}
+
+/* التذييل */
+.foot{border-top:1px solid var(--line);padding-block:36px 56px;margin-top:30px}
+.pn{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:28px}
+.pn a{--cc:var(--c)}
+.pn small{display:block;color:var(--mute);font-size:13px}
+.disc{font-size:14px;color:var(--mute);max-width:none;margin:0}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{gap:10px;padding-inline:12px}
+  .brand{font-size:18px}
+  .eq{font-size:1.1rem}
+  .yearbar{top:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+}
+
+</style>
 </head>
 <body data-page="verdict">
 <main>
@@ -72,6 +259,210 @@
     </div>
   </section>
 </main>
-<script src="js/common.js" defer></script>
+<script>
+/* الأدوات المشتركة: القائمة، النجوم، التوهج مع الماوس، ومحرك المحاكيات */
+(() => {
+  'use strict';
+  const PAGES = [
+    { href: 'index.html', t: 'الرئيسية', c: '#9b8cff', k: 'home' },
+    { href: 'basics.html', t: 'الأساسيات', c: '#2ee6c5', k: 'basics' },
+    { href: 'history.html', t: 'التاريخ', c: '#ffb547', k: 'history' },
+    { href: 'singularity.html', t: 'التفرد', c: '#ff5a6e', k: 'singularity' },
+    { href: 'ring.html', t: 'الحلقة', c: '#4cc9f0', k: 'ring' },
+    { href: 'proofs.html', t: 'البراهين', c: '#b5f23d', k: 'proofs' },
+    { href: 'lab.html', t: 'المختبر', c: '#f15bb5', k: 'lab' },
+    { href: 'verdict.html', t: 'الحكم', c: '#f2e9c9', k: 'verdict' }
+  ];
+  const body = document.body, root = document.documentElement;
+  const key = body.dataset.page || 'home';
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+  body.classList.add('p-' + key);
+  const idx = PAGES.findIndex(p => p.k === key);
+
+  /* الرأس */
+  const header = document.createElement('header');
+  header.className = 'top';
+  header.innerHTML = '<a class="brand" href="index.html"><i></i>ما وراء النقطة</a><nav aria-label="أقسام الموقع">' +
+    PAGES.map(p => `<a href="${p.href}" style="--c:${p.c}"${p.k === key ? ' aria-current="page"' : ''}>${p.t}</a>`).join('') + '</nav>';
+  body.prepend(header);
+
+  /* التذييل: السابق والتالي */
+  const main = document.querySelector('main');
+  if (main) {
+    const f = document.createElement('footer');
+    f.className = 'foot';
+    const prev = PAGES[idx - 1], next = PAGES[idx + 1];
+    const link = (p, lbl) => `<a class="card" style="--c:${p.c};--cc:${p.c}" href="${p.href}"><small>${lbl}</small><h3 style="margin:0">${p.t}</h3></a>`;
+    f.innerHTML = '<div class="wrap"><div class="pn">' + (prev ? link(prev, 'السابق') : '') + (next ? link(next, 'التالي') : '') +
+      '</div><p class="disc">هذا الموقع شرح لفكرة بحثية قيد الاختبار، وليس نظرية مثبتة ولا ورقة محكّمة. كل ما هو مثبت وما هو غير مثبت موضح في صفحة «الحكم».</p></div>';
+    main.after(f);
+  }
+
+  /* توهج الخلفية وبطاقات الماوس */
+  let pend = null;
+  addEventListener('pointermove', e => {
+    if (pend) return;
+    pend = requestAnimationFrame(() => {
+      pend = null;
+      root.style.setProperty('--mx', e.clientX + 'px');
+      root.style.setProperty('--my', e.clientY + 'px');
+    });
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.card');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    }
+  }, { passive: true });
+
+  /* النجوم */
+  {
+    const cv = document.createElement('canvas');
+    cv.id = 'stars'; cv.setAttribute('aria-hidden', 'true');
+    body.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let W, H, dpr, S = [], px = 0, py = 0, tx = 0, ty = 0;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = cv.width = Math.round(innerWidth * dpr);
+      H = cv.height = Math.round(innerHeight * dpr);
+      const n = Math.round(Math.min(150, innerWidth * innerHeight / 9000));
+      S = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * .9 + .1, p: Math.random() * 6.28, s: Math.random() * 1.5 + .5 }));
+    };
+    size();
+    addEventListener('resize', size);
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+    const draw = t => {
+      px += (tx - px) * .05; py += (ty - py) * .05;
+      ctx.clearRect(0, 0, W, H);
+      for (const s of S) {
+        const x = ((s.x * W - px * s.z * 60 * dpr) % W + W) % W;
+        const y = ((s.y * H - py * s.z * 60 * dpr) % H + H) % H;
+        const a = .25 + .55 * s.z * (.6 + .4 * Math.sin(t / 900 * s.s + s.p));
+        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+        const q = s.z * 1.6 * dpr;
+        ctx.fillRect(x, y, q, q);
+      }
+      if (!REDUCED) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  /* الظهور عند التمرير */
+  {
+    const els = [...document.querySelectorAll('.rv')];
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+      els.forEach(el => io.observe(el));
+    } else els.forEach(el => el.classList.add('in'));
+  }
+
+  /* محرك المحاكيات: يتوقف خارج الشاشة وعند إخفاء التبويب */
+  function sim(canvas, draw, opts = {}) {
+    const ctx = canvas.getContext('2d');
+    let w = 10, h = 10, dpr = 1, vis = false, raf = 0, last = 0;
+    const st = { ctx, t: 0, dirty: true, reduced: REDUCED, mouse: { x: 0, y: 0, in: false, down: false } };
+    Object.defineProperty(st, 'w', { get: () => w });
+    Object.defineProperty(st, 'h', { get: () => h });
+    function frame(ts) {
+      raf = 0;
+      if (!vis || document.hidden) return;
+      const dt = Math.min(.05, (ts - last) / 1000 || .016);
+      last = ts;
+      if (opts.static) {
+        if (st.dirty) { st.dirty = false; draw(st, 0); }
+        return;
+      }
+      st.t += dt;
+      draw(st, dt);
+      raf = requestAnimationFrame(frame);
+    }
+    st.invalidate = () => { st.dirty = true; if (vis && !raf) raf = requestAnimationFrame(frame); };
+    const fit = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio || 1, opts.dpr || 1.5);
+      w = Math.max(10, r.width); h = Math.max(10, r.height);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      st.invalidate();
+    };
+    new ResizeObserver(fit).observe(canvas);
+    fit();
+    const tg = opts.target || canvas;
+    const pos = e => { const r = canvas.getBoundingClientRect(); st.mouse.x = e.clientX - r.left; st.mouse.y = e.clientY - r.top; };
+    tg.addEventListener('pointermove', e => { pos(e); st.mouse.in = true; if (opts.static) st.invalidate(); });
+    tg.addEventListener('pointerleave', () => { st.mouse.in = false; st.mouse.down = false; });
+    tg.addEventListener('pointerdown', e => { pos(e); st.mouse.down = true; st.mouse.in = true; });
+    addEventListener('pointerup', () => { st.mouse.down = false; });
+    new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }, { threshold: 0 }).observe(canvas);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    });
+    return st;
+  }
+
+  /* شبكة الزمكان المنحنية */
+  function warpGrid(ctx, w, h, masses, o = {}) {
+    const step = o.step || 32, cols = Math.ceil(w / step) + 3, rows = Math.ceil(h / step) + 3, N = cols * rows;
+    if (!warpGrid.b || warpGrid.b.length < N * 2) warpGrid.b = new Float32Array(N * 2);
+    const b = warpGrid.b;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = (i - 1) * step, y = (j - 1) * step;
+      let X = x, Y = y;
+      for (const m of masses) {
+        const dx = m.x - x, dy = m.y - y, g = m.k / (1 + (dx * dx + dy * dy) / (m.s * m.s));
+        X += dx * g; Y += dy * g;
+      }
+      const q = 2 * (j * cols + i);
+      b[q] = X; b[q + 1] = Y;
+    }
+    ctx.strokeStyle = o.color || 'rgba(255,255,255,.2)';
+    ctx.lineWidth = o.lw || 1;
+    ctx.beginPath();
+    for (let j = 0; j < rows; j++) {
+      ctx.moveTo(b[2 * j * cols], b[2 * j * cols + 1]);
+      for (let i = 1; i < cols; i++) ctx.lineTo(b[2 * (j * cols + i)], b[2 * (j * cols + i) + 1]);
+    }
+    for (let i = 0; i < cols; i++) {
+      ctx.moveTo(b[2 * i], b[2 * i + 1]);
+      for (let j = 1; j < rows; j++) ctx.lineTo(b[2 * (j * cols + i)], b[2 * (j * cols + i) + 1]);
+    }
+    ctx.stroke();
+  }
+  function drawMass(ctx, m, color) {
+    const R = m.s * .16;
+    const g = ctx.createRadialGradient(m.x, m.y, R * .8, m.x, m.y, m.s * .9);
+    g.addColorStop(0, color.replace('A', '.45')); g.addColorStop(1, color.replace('A', '0'));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.s * .9, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = color.replace('A', '.95'); ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  /* تنسيق الأرقام */
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const sci = (x, d = 2) => {
+    if (!isFinite(x) || x === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e);
+    if (e > -3 && e < 4) return (+x.toPrecision(4)).toString();
+    return m.toFixed(d) + ' × 10' + String(e).split('').map(c => SUP[c]).join('');
+  };
+  const dur = s => {
+    if (s < 1e-3) return (s * 1e6).toFixed(1) + ' µs';
+    if (s < 1) return (s * 1e3).toFixed(2) + ' ms';
+    if (s < 60) return s.toFixed(1) + ' s';
+    if (s < 3600) return (s / 60).toFixed(1) + ' min';
+    return (s / 3600).toFixed(2) + ' h';
+  };
+
+  window.SG = { sim, warpGrid, drawMass, sci, dur, REDUCED, PAGES };
+})();
+
+</script>
 </body>
 </html>
