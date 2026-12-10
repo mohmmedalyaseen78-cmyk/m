@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأشكال — ما وراء النقطة</title>
+<meta name="description" content="لماذا الحلقة؟ مقارنة بين الدائرة والإهليلج والمنحنى غير المنتظم والعقدة والقطعة المستقيمة والنقطة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="shapes">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">سؤال جانبي مهم</span>
+    <h1>لماذا <span class="hl">حلقة</span> وليس شكلًا آخر؟</h1>
+    <p class="lead">إن كان المركز بنية ممتدة، فلماذا دائرة؟ لماذا ليس إهليلجًا أو عقدة أو قطعة؟ هنا نختبر كل شكل أمام أسئلة محددة، ونقول بصدق أين تتفوق الحلقة وأين لا نملك إثباتًا.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">مستكشف الأشكال</span>
+      <h2>اختر شكلًا وانظر إلى الانحناء</h2>
+      <p>الخرزات تتحرك على الشكل وتتلوّن بالانحناء: <b style="color:#3ddc97">أخضر</b> = انحناء عادي، <b style="color:#ff5a6e">أحمر</b> = شديد. شكل متناسق يعني قوى متساوية على كل أجزائه. غيّر «التشوّه» لترى الأهليلج والمنحنى غير المنتظم يبتعدان عن الدائرة.</p>
+      <div class="sim rv">
+        <canvas id="shp" aria-label="شكل متحرك بخرزات ملونة بحسب الانحناء"></canvas>
+        <canvas id="kap" class="short" style="height:110px" aria-label="منحنى الانحناء على طول الشكل"></canvas>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-s="ring" aria-pressed="true">حلقة</button>
+          <button class="chip" type="button" data-s="ellipse" aria-pressed="false">إهليلج</button>
+          <button class="chip" type="button" data-s="irregular" aria-pressed="false">غير منتظم</button>
+          <button class="chip" type="button" data-s="knot" aria-pressed="false">عقدة</button>
+          <button class="chip" type="button" data-s="segment" aria-pressed="false">قطعة</button>
+          <button class="chip" type="button" data-s="point" aria-pressed="false">نقطة</button>
+        </div>
+        <div class="ctl"><label for="dist">التشوّه <input id="dist" type="range" min="0" max="1" step=".01" value=".5"><output id="dist-o">0.50</output></label></div>
+        <div class="readout">
+          <div>تغير الانحناء<b id="m-var">0%</b></div>
+          <div>التماثل الدوراني<b id="m-sym">كامل</b></div>
+          <div>نهايات حرة<b id="m-end">0</b></div>
+          <div>خطر التقاطع الذاتي<b id="m-cross">لا</b></div>
+        </div>
+        <p class="cap" id="m-msg" style="font-weight:700"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">خمسة أسباب</span>
+      <h2>لماذا الحلقة هي الأنسب كبداية؟</h2>
+      <div class="why rv">
+        <div><h3>التماثل</h3><p>الحلقة الدائرية تبقى كما هي لو دوّرتها، فالزمكان حولها ساكن ولا يُتوقع أن يشع موجات جاذبية. أي شكل آخر يتغير مع الزمن ويفقد طاقته.</p></div>
+        <div><h3>حل دقيق موجود</h3><p>ثقب كير يحوي حلقة كأحد حلول معادلات أينشتاين الدقيقة. لا نملك مثله لأي شكل غير دائري.</p></div>
+        <div><h3>سرعة توازن واحدة</h3><p>على الدائرة يكفي رقم واحد (v² = T/U) يصلح لكل نقطة. في الأشكال غير المنتظمة يتغير الانحناء فتتغير القوى الجانبية ويحتاج الأمر معالجة أصعب.</p></div>
+        <div><h3>بلا نهايات ولا تقاطعات</h3><p>لا طرفًا حرًّا يصبح تفردًا جديدًا، ولا تقاطع ذاتي يسمح بإعادة الاتصال والانقسام.</p></div>
+        <div><h3>تفسّر الدوران</h3><p>الثقوب السوداء الحقيقية تدور، والدوران هو الذي يحوّل النقطة إلى حلقة في الحل الدقيق.</p></div>
+      </div>
+      <div class="note warn"><b>صدق</b><p>هذه حجج ترجيح، وليست برهانًا أن الحلقة الدائرية هي الشكل الوحيد الممكن. شرط التوازن الموضعي (T − Uv²)κ = 0 تحققه السرعة نفسها على كل منحنى، فهو وحده لا يستبعد الأشكال غير الدائرية. الذي يستبعدها هو التماثل والاستقرار، وهما يحتاجان حلًّا عدديًا للنسبية العامة لم نقم به بعد.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">شكل شكل</span>
+      <h2>مشاكل كل شكل</h2>
+      <div class="shapecards rv">
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><circle cx="75" cy="55" r="36" stroke="#4cc9f0" stroke-width="3" fill="none"/></svg><div><h3 style="margin:0 0 4px">الحلقة (دائرة) <span class="verd ok">الأنسب كبداية</span></h3><ul><li><b>+</b> انحناء ثابت: كل نقطة تشعر بنفس القوة</li><li><b>+</b> تماثل دوراني كامل: زمكان ساكن بلا إشعاع جاذبي متوقع</li><li><b>+</b> موجودة في حل دقيق (كير) ومدروسة منذ الستينيات</li><li><b>−</b> ما زال استقرارها مفتوحًا (الخطوة 8)</li><li><b>−</b> الوتر النحيف جدًا يحتاج سماكة في النسبية العامة</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="55" rx="50" ry="26" stroke="#4cc9f0" stroke-width="3" fill="none"/></svg><div><h3 style="margin:0 0 4px">القطع الناقص (إهليلج) <span class="verd mid">مرشح لاحق</span></h3><ul><li><b>+</b> قريب من الدائرة ويمكن اعتباره «حلقة مضغوطة»</li><li><b>+</b> يوجد تماثل منفصل (نصف دوران) لكنه ليس دورانيًا</li><li><b>−</b> انحناؤه يتغير: أكبر عند الطرفين، فتتجمع الطاقة هناك</li><li><b>−</b> لا يوجد حل دقيق معروف؛ يلزم نسبية عددية</li><li><b>−</b> يُتوقع أن يشع جاذبيًا ويميل إلى التدور نحو دائرة</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M30 60 C32 30 60 20 78 35 S122 28 118 62 S88 92 66 78 S26 90 30 60Z" stroke="#4cc9f0" stroke-width="3" fill="none"/></svg><div><h3 style="margin:0 0 4px">منحنى غير منتظم <span class="verd no">مستبعد حاليًا</span></h3><ul><li><b>+</b> أكثر عمومية، فلا يفرض شكلًا خاصًا</li><li><b>−</b> بلا أي تماثل: زمكان يتغير مع الزمن</li><li><b>−</b> يشع موجات جاذبية ويفقد طاقته</li><li><b>−</b> لا حل دقيق ولا مدخل للبرهان الرياضي</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M30 70 C30 20 80 20 80 55 S130 90 120 40 S50 100 30 70Z" stroke="#4cc9f0" stroke-width="3" fill="none"/></svg><div><h3 style="margin:0 0 4px">عقدة (مثلاً ثلاثية الفصوص) <span class="verd no">بحث بعيد</span></h3><ul><li><b>+</b> ثبات طوبولوجي: العقدة لا تنحل بسهولة</li><li><b>−</b> انحناء شديد في الانعطافات</li><li><b>−</b> قريبة من التقاطع الذاتي: احتمال إعادة اتصال وانقسام</li><li><b>−</b> غير معروفة في أي حل دقيق</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><line x1="25" y1="55" x2="125" y2="55" stroke="#4cc9f0" stroke-width="3"/><circle cx="25" cy="55" r="5" fill="#ff5a6e"/><circle cx="125" cy="55" r="5" fill="#ff5a6e"/></svg><div><h3 style="margin:0 0 4px">قطعة مستقيمة (قضيب) <span class="verd no">غير كافٍ</span></h3><ul><li><b>+</b> أبسط شكل هندسيًا</li><li><b>+</b> يظهر شفارتسشيلد قضيبًا في إحداثيات فايل (وصف رياضي)</li><li><b>−</b> نهايتان حرتان: كل نهاية نقطة تفرد جديدة</li><li><b>−</b> لا شيء يمنع انهيارها على نفسها</li><li><b>−</b> القوة غير متوازنة على الأطراف</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><line x1="0" y1="55" x2="150" y2="55" stroke="#4cc9f0" stroke-width="3"/><path d="M120 50l10 5-10 5" stroke="#4cc9f0" fill="none" stroke-width="2"/></svg><div><h3 style="margin:0 0 4px">خط لانهائي (وتر كوني) <span class="verd no">مستبعد</span></h3><ul><li><b>+</b> حله معروف تمامًا (زمكان مخروطي)</li><li><b>−</b> لا يملك كتلة منتهية ولا أفقًا</li><li><b>−</b> لا يصف ثقبًا أسود بحجم محدود</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><circle cx="75" cy="55" r="5" fill="#ff5a6e"/></svg><div><h3 style="margin:0 0 4px">النقطة <span class="verd no">المشكلة الأصلية</span></h3><ul><li><b>+</b> أبسط وصف</li><li><b>−</b> كثافة وانحناء لانهائيان</li><li><b>−</b> هي ما نحاول تجاوزه</li></ul></div></div>
+<div class="card shape" style="--cc:#4cc9f0"><svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="55" rx="48" ry="16" fill="rgba(76,201,240,.25)" stroke="#4cc9f0" stroke-width="2"/></svg><div><h3 style="margin:0 0 4px">قرص أو قشرة <span class="verd no">خارج فرضيتنا</span></h3><ul><li><b>+</b> قرص فيرنر هو مصدر حلقة كير الكلاسيكي</li><li><b>−</b> بعد ثنائي، لا أحادي: يخالف فرضية الخط</li><li><b>−</b> المصدر الكلاسيكي يحتاج مادة بكثافة سالبة</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">ملخص</span>
+      <h2>جدول المقارنة</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>الشكل</th><th>تماثل دوراني</th><th>حل دقيق</th><th>نهايات حرة</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>حلقة</td><td>نعم</td><td>نعم (كير)</td><td>0</td><td><span class="verd ok">الأنسب</span></td></tr>
+          <tr><td>إهليلج</td><td>لا</td><td>لا</td><td>0</td><td><span class="verd mid">لاحقًا</span></td></tr>
+          <tr><td>غير منتظم</td><td>لا</td><td>لا</td><td>0</td><td><span class="verd no">مستبعد</span></td></tr>
+          <tr><td>عقدة</td><td>لا</td><td>لا</td><td>0</td><td><span class="verd no">بعيد</span></td></tr>
+          <tr><td>قطعة</td><td>لا</td><td>لا</td><td>2</td><td><span class="verd no">غير كافٍ</span></td></tr>
+          <tr><td>خط لانهائي</td><td>جزئي</td><td>نعم (مخروطي)</td><td>—</td><td><span class="verd no">مستبعد</span></td></tr>
+          <tr><td>نقطة</td><td>كامل</td><td>نعم</td><td>—</td><td><span class="verd no">المشكلة</span></td></tr>
+        </tbody></table></div>
+      <div class="revealrow"><a class="btn primary" href="journey.html">ارجع للرحلة</a><a class="btn" href="proofs.html">البراهين</a></div>
+    </div>
+  </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرحلة — ما وراء النقطة</title>
+<meta name="description" content="رحلة من تسع خطوات من مشكلة التفرد إلى النتيجة الحالية: قبل كل نتيجة نضع الحد الذي يعني أننا نسير صحيحًا، ثم نكشفها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="journey">
+<main>
+  <div class="wrap phero">
+    <span class="eyebrow">رحلة واحدة · تسع خطوات</span>
+    <h1>من النقطة إلى <span class="hl">الحلقة</span></h1>
+    <p class="lead">لن ندرس هنا. سنمشي خلف سؤال واحد: <b>هل يمكن أن يكون مركز الثقب الأسود شيئًا ممتدًا بدل نقطة؟</b> في كل خطوة نضع أولًا «الحد»: العلامة التي تقول إننا ما زلنا على الطريق الصحيح. بعدها نكشف النتيجة ونرى ماذا أضافت للنظرية.</p>
+    <div class="revealrow">
+      <a class="btn primary" href="#basics">ابدأ الرحلة</a>
+      <a class="btn" href="#s1">أنا أعرف الأساسيات، خذني للخطوة 1</a>
+      <button class="btn" type="button" id="revealAll">اكشف كل النتائج</button>
+    </div>
+    <div class="roadmap" id="roadmap"></div>
+  </div>
+
+  <!-- ===== الجزء أ: الأساسيات ===== -->
+  <section class="part" id="basics">
+    <div class="wrap">
+      <span class="tagline">قبل أن نبدأ · الأساسيات</span>
+      <h2>أربع أفكار تكفي</h2>
+      <div class="grid rv">
+        <div class="card" style="--cc:#2ee6c5"><span class="stepno">1</span><h3>الجاذبية انحناء</h3>
+          <p>ضع كرة بولينج على قماش مشدود فيغوص. كرة صغيرة تُدحرج قربها تدور نحوها. لا أحد «يشدّها»، هي تتبع الانحناء. الكتلة تحني الزمكان.</p></div>
+        <div class="card" style="--cc:#7ee8fa"><span class="stepno">2</span><h3>الثقب الأسود انحناء شديد</h3>
+          <p>اضغط كتلة هائلة في حيّز صغير فيصبح الانحناء عميقًا لدرجة أن الضوء لا يخرج.</p></div>
+        <div class="card" style="--cc:#a8f08a"><span class="stepno">3</span><h3>الأفق نقطة اللاعودة</h3>
+          <p>ليس جدارًا. هو حدّ إن عبرته لا تعود. نصف قطره <span class="m">r<sub>s</sub> = 2GM/c²</span>. للشمس 2.95 كم فقط.</p></div>
+        <div class="card" style="--cc:#ff8a98"><span class="stepno">4</span><h3>التفرد حيث تنتهي الخريطة</h3>
+          <p>في المركز تقول المعادلات إن الانحناء لانهائي. هذا لا يعني أن هناك «شيئًا» لانهائيًا. يعني أن النظرية لا تستطيع الاستمرار.</p></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="sim-grid" aria-label="شبكة زمكان منحنية حول كتلة مع جسم يدور"></canvas>
+        <div class="ctl">
+          <label for="gm">الكتلة <input id="gm" type="range" min=".5" max="2" step=".1" value="1"><output id="gm-o">1.0×</output></label>
+          <button class="btn" id="gm-reset" type="button">إعادة الكرة</button>
+        </div>
+        <p class="cap">اسحب الكتلة بالماوس أو الإصبع. رسم توضيحي بتقريب نيوتني مبسّط.</p>
+      </div>
+      <div class="sim rv">
+        <canvas id="bh" class="short" aria-label="أجسام تُسحب نحو ثقب أسود"></canvas>
+        <p class="cap">الثقب الأسود يبتلع كل ما يقترب منه. كلما اقترب الجسم دار أسرع.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الجزء ب: المشاكل الحالية ===== -->
+  <section class="part" id="problems">
+    <div class="wrap">
+      <span class="tagline">أين تتعطل الفيزياء اليوم؟</span>
+      <h2>ثلاث مشاكل مفتوحة</h2>
+      <div class="problem rv">
+        <div class="card" style="--cc:#ff5a6e"><h3>١: انحناء لانهائي</h3><p>عند r = 0 تعطي المعادلات انحناء K = 48M²/r⁶ يذهب إلى ∞. نظرية تعطي ∞ تخبرنا أنها لا تكفي.</p></div>
+        <div class="card" style="--cc:#ffb547"><h3>٢: المسارات تنتهي</h3><p>جسيمة تسقط تصل المركز بعد زمن منتهٍ ثم لا شيء بعده. هذا ما يسمى «عدم اكتمال المسارات».</p></div>
+        <div class="card" style="--cc:#d49bff"><h3>٣: لا نظرية للجاذبية الكمومية</h3><p>المفروض أن الكم يوقف الانهيار، لكن لا أحد يملك نظرية مكتملة تقول كيف.</p></div>
+      </div>
+      <p>كم يبقى لدى الساقط قبل أن ينتهي كل شيء؟ اختر ثقبًا أسود:</p>
+      <div class="sim rv">
+        <div class="ctl">
+          <label for="lm">الكتلة <input id="lm" type="range" min="0" max="10" step=".01" value="6.63"><output id="lm-o"></output></label>
+        </div>
+        <div class="ctl" style="border-top:0;padding-top:0">
+          <button class="btn" type="button" data-m="0">الشمس</button>
+          <button class="btn" type="button" data-m="1">نجم 10×</button>
+          <button class="btn" type="button" data-m="6.63">Sgr A*</button>
+          <button class="btn" type="button" data-m="9.81">M87*</button>
+        </div>
+        <div class="readout">
+          <div>نصف قطر الأفق<b id="o-rs"></b></div>
+          <div>أطول زمن داخل الأفق<b id="o-tau"></b></div>
+        </div>
+      </div>
+      <div class="note"><b>فكرتنا</b><p>ربما ليس المركز «نقطة» أصلًا. ربما هو بنية ممتدة، <b>حلقة</b>، لها حجم، ومعها يبقى الانحناء محدودًا والمسارات مكتملة. هل هذا ممكن؟ لن نجيب بالكلام. سنسير تسع خطوات، ولكل خطوة امتحان نعرفه قبل أن نرى نتيجته.</p></div>
+
+      <div class="gate" style="margin-top:26px">
+        <h4>كيف نقرأ كل خطوة؟</h4>
+        <p>١) سؤال. ٢) <b>الحد</b>: العلامة التي لو ظهرت فنحن ماشون صحيحًا (تُعرض قبل أي نتيجة). ٣) تجربة تلعب بها. ٤) تضغط «اكشف النتيجة» فتتلوّن العلامات. ٥) سطر يقول <b>ما أضافته هذه الخطوة للنظرية</b>.</p>
+        <p style="margin:0"><span class="dot ok"></span>اجتازت الحد <span class="dot warn" style="margin-inline-start:14px"></span>اجتازته بشرط أو بتقدير <span class="dot open" style="margin-inline-start:14px"></span>سؤال مفتوح. وفوق الصفحة شريط من تسعة مقاطع يتلوّن مع تقدمك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 1 ===== -->
+  <section class="step" id="s1" data-step="1" data-status="ok">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">1</span><div><span class="eyebrow">الخطوة 1 من 9</span><h2>التفرد ليس نقطة</h2></div></div>
+      <p class="q">هل يجب أن يكون مركز الثقب الأسود نقطة؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>لو كانت «البنية الممتدة» مقبولة رياضيًا، فلا بد أن نجد حلًّا دقيقًا لمعادلات أينشتاين مركزه ليس نقطة.</p>
+        <ul class="checks">
+          <li data-s="ok">يوجد حل دقيق مركزه حلقة لا نقطة</li>
+          <li data-s="ok">قرب التفرد العادي لا تنهار الأبعاد الثلاثة بالتساوي (قاعدة كاسنر: Σp = 1 و Σp² = 1)</li>
+          <li data-s="ok">التفرد في التعريف «نهاية مسارات»، وليس مكانًا محددًا</li>
+        </ul>
+        <div class="gauge" data-label="مجموع أسس كاسنر Σp (الحد: 1)" data-min="0" data-max="2" data-z1=".98" data-z2="1.02" data-val="1"></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="cigar" aria-label="كرة تتحول إلى سيجار عند الاقتراب من التفرد"></canvas>
+        <div class="readout">
+          <div>الزمن المتبقي<b id="cg-tau">100%</b></div>
+          <div>التمدد<b id="cg-stretch">×1.00</b></div>
+          <div>الانسحاق العرضي<b id="cg-squeeze">×1.000</b></div>
+          <div>الحجم<b id="cg-vol">×1.000</b></div>
+        </div>
+        <div class="ctl"><button class="btn primary" type="button" id="tauPlay">إيقاف</button>
+          <label for="tau">اسحب <input id="tau" type="range" min="0" max="1" step=".001" value="0"></label></div>
+        <p class="cap">كرة من الجسيمات تسقط نحو التفرد: تتمدد في اتجاه وتنسحق في اتجاهين. النقطة ليست الصورة الكاملة.</p>
+      </div>
+      <div class="sim rv">
+        <canvas id="kerr" aria-label="حلقة كير داخل أفق الحدث"></canvas>
+        <div class="readout">
+          <div>الدوران a / M<b id="k-a">0.60</b></div>
+          <div>نصف قطر الحلقة<b id="k-ring">0.60</b></div>
+          <div>الأفق r₊ / M<b id="k-rp">1.800</b></div>
+          <div>الأفق الاستوائي<b id="k-re">1.897</b></div>
+        </div>
+        <div class="ctl"><label for="spin">سرعة الدوران <input id="spin" type="range" min="0" max="1" step=".01" value=".6"></label></div>
+        <p class="cap">ثقب أسود دوّار (كير): التفرد حلقة نصف قطرها a = J/Mc، داخل الأفق دائمًا.</p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">جرّب المحاكيين أولًا، ثم اكشف.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp ok">اجتازت الحد</span>
+        <p class="res">نعم. في ثقب كير الدوّار التفرد حلقة حقيقية، وفي ثقب شفارتسشيلد ينسحق الجسم في اتجاهين ويتمدد في الثالث. لا شيء في الرياضيات يفرض أن يكون المركز نقطة.</p>
+        <div class="eq">p₁ + p₂ + p₃ = 1 ، p₁² + p₂² + p₃² = 1 ⇒ (p₁,p₂,p₃) = (−1/3, 2/3, 2/3) &nbsp; ؛ &nbsp; a = <b>J / Mc</b></div>
+        <div class="gives"><b>ما أضافته للنظرية:</b> أزالت الاعتراض الأول، فصارت «البنية الممتدة» ممكنة رياضيًا. لكنها لم تقل إن الحلقة تستقر ولا من أي مادة تتكوّن. هذا ما تسأله الخطوة 2.</div>
+        <a class="proofln" href="proofs.html#p4">انظر البرهان (المسألة 4)</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 2 ===== -->
+  <section class="step" id="s2" data-step="2" data-status="ok">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">2</span><div><span class="eyebrow">الخطوة 2 من 9</span><h2>حلقة تقف بنفسها</h2></div></div>
+      <p class="q">هل تستطيع حلقة من مادة أن تقف دون أن تنهار على نفسها؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>الشدّ يحاول تقليص الحلقة. إن كانت الفكرة حية فيجب أن توجد <b>سرعة تيار واحدة</b> أقل من سرعة الضوء توازن الشدّ بالضبط.</p>
+        <ul class="checks">
+          <li data-s="ok">توجد سرعة توازن بين 0 وسرعة الضوء</li>
+          <li data-s="ok">هذه السرعة لا تتعلق بنصف قطر الحلقة</li>
+          <li data-s="ok">الكتلة الكلية منتهية وموجبة</li>
+        </ul>
+        <div class="gauge" data-label="سرعة التيار v/c (المنطقة الخضراء = التوازن عند T/U = 0.36)" data-min="0" data-max="1" data-z1=".57" data-z2=".63" data-live="vel"></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="vorton" class="short" aria-label="حلقة تحمل تيارًا مع سهمي الشدّ والاندفاع"></canvas>
+        <div class="ctl">
+          <label for="vel">سرعة التيار <input id="vel" type="range" min="0" max=".95" step=".01" value=".3"><output id="vel-o">0.30 c</output></label>
+          <button class="btn" id="vel-reset" type="button">إعادة</button>
+          <span id="vel-msg" style="color:var(--accent);font-weight:700"></span>
+        </div>
+        <p class="cap">الشدّ (أحمر) يقلّص، والاندفاع (أخضر) يوسّع. حرّك السرعة وراقب المؤشر الأبيض في شريط الحد.</p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">اجعل المؤشر داخل المنطقة الخضراء أولًا.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp ok">اجتازت الحد</span>
+        <p class="res">نعم. الحلقة تستقر عندما تساوي سرعة التيار سرعة الموجات عليها. وكتلتها أثقل مما تبدو، لأن طاقة الشدّ تدخل في الحساب.</p>
+        <div class="eq">v² = <b>T / U</b> &nbsp; ؛ &nbsp; T<sup>tt</sup> = U + T &nbsp; ؛ &nbsp; M = 2πR (U + T) / c²</div>
+        <div class="gives"><b>ما أضافته للنظرية:</b> أول دليل ديناميكي أن حلقة قد تقف. حدّدت لنا الكتلة بدلالة U+T، وهذا ما سنستعمله في الخطوة 5. <b>حدودها:</b> وتر مثالي سماكته صفر، والاشتقاق في زمكان شبه مسطح. داخل أفق ثقب أسود غير دوّار يصبح نصف القطر «زمنيًا» فلا تقف حلقة ساكنة، ولذلك تعتمد فكرتنا على الدوران وعلى الأفق الداخلي. هذا لم نثبته.</div>
+        <a class="proofln" href="proofs.html#p1">انظر البرهان (المسألة 1)</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 3 ===== -->
+  <section class="step" id="s3" data-step="3" data-status="ok">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">3</span><div><span class="eyebrow">الخطوة 3 من 9</span><h2>مادة عادية</h2></div></div>
+      <p class="q">هل نحتاج «مادة غريبة» (طاقة سالبة) لنبني هذه الحلقة؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>لو كانت المادة عادية فطاقتها كما يراها أي شعاع ضوء، من أي اتجاه، يجب ألا تنزل تحت الصفر.</p>
+        <ul class="checks">
+          <li data-s="ok">المنحنى كله فوق الصفر عند التوازن</li>
+          <li data-s="ok">الشرط الضروري: U ≥ T (أي T/U ≤ 1)</li>
+          <li data-s="ok">لا حاجة لأي مادة تخرق قواعد الطاقة</li>
+        </ul>
+        <div class="gauge" data-label="T/U (المنطقة الخضراء: مادة عادية)" data-min="0" data-max="1.6" data-z1="0" data-z2="1" data-live="tu"></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="nec" class="short" aria-label="طاقة الحلقة كما يراها شعاع ضوء بحسب الاتجاه"></canvas>
+        <div class="ctl">
+          <label for="tu">T / U <input id="tu" type="range" min=".1" max="1.6" step=".01" value=".36"><output id="tu-o"></output></label>
+          <label for="vv">v <input id="vv" type="range" min="0" max=".99" step=".01" value=".6"><output id="vv-o"></output></label>
+          <button class="btn" id="nec-eq" type="button">ضبط على التوازن</button>
+        </div>
+        <p class="cap" style="font-weight:700" id="nec-msg"></p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">اضغط «ضبط على التوازن» ثم حرّك T/U فوق 1 لترى الفرق.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp ok">اجتازت الحد</span>
+        <p class="res">نعم. عند التوازن تبقى الطاقة موجبة لكل اتجاه، فالمادة «عادية» بالمعنى الذي تشترطه مبرهنات التفرد.</p>
+        <div class="eq">U(1 − v n)² − T(n − v)² &nbsp;=&nbsp; <b>U(1 − 2vn + v²)(1 − v²) &gt; 0</b></div>
+        <div class="gives"><b>ما أضافته للنظرية:</b> أثبتت أننا لا نغشّ بمادة غريبة. وهي أيضًا السبب في أننا سنصطدم بمبرهنة بنروز في الخطوة التالية، لأن المبرهنة تنطبق بالضبط على المادة العادية.</div>
+        <a class="proofln" href="proofs.html#p3">انظر البرهان (المسألة 3)</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 4 ===== -->
+  <section class="step" id="s4" data-step="4" data-status="warn">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">4</span><div><span class="eyebrow">الخطوة 4 من 9</span><h2>عقبة بنروز</h2></div></div>
+      <p class="q">إذا كانت المادة عادية، ألا تفرض مبرهنة بنروز (1965) وجود تفرد على أي حال؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا صادقين؟</h4>
+        <p>هنا الحد معكوس: <b>لا نتوقع أن نهرب من المبرهنة.</b> إن وجدنا مخرجًا فيجب أن يكون ثمنه واضحًا، وإلا فنحن نخدع أنفسنا.</p>
+        <ul class="checks">
+          <li data-s="warn">المبرهنة تنطبق على مادتنا العادية (لا مهرب مجاني)</li>
+          <li data-s="ok">لكنها لا تقول إن التفرد «نقطة»، بل إن المسارات تنتهي</li>
+          <li data-s="warn">المخرج الذي نفحصه: ألا يوجد «سطح كوشي»، أي أن يمكن لشيء يأتي من خارج الحدود أن يتدخل (وقد توجد مخارج أخرى غير مفحوصة)</li>
+        </ul>
+      </div>
+      <div class="sim rv"><div class="logic" style="padding:16px">
+        <b>جرّب شروط المبرهنة:</b>
+        <label for="pen-a"><input type="checkbox" id="pen-a" checked> المادة تحقق الشرط الصفري (عادية)</label>
+        <label for="pen-b"><input type="checkbox" id="pen-b" checked> الزمكان له «سطح كوشي» (كل ما يحدث يحدده الماضي)</label>
+        <div class="out" id="pen-out" aria-live="polite"></div>
+      </div></div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp warn">اجتازت بشرط</span>
+        <p class="res">لا نتخلص من التفرد بمادة عادية وحدها. المخرج الذي تستعمله النماذج المنتظمة، دون مادة غريبة، هو أن ينكسر شرط «سطح كوشي»، وهذا يحدث عند الأفق الداخلي. وقد توجد مخارج أخرى (مثل الآثار الكمومية)، لكنها خارج ما فحصناه.</p>
+        <div class="eq">NEC + سطح محاصَر + سطح كوشي &nbsp;⇒&nbsp; <b>مسارات غير مكتملة</b></div>
+        <div class="gives warn"><b>ما أضافته للنظرية:</b> حدّدت ساحة المعركة التي نفحصها: الأفق الداخلي. كل ما بعدها (الخطوات 6 إلى 8) يدور حوله. وأضافت تحذيرًا: أي ادعاء يقول «الحلقة تلغي التفرد» دون هذا الشرط خاطئ.</div>
+        <a class="proofln" href="history.html">انظر القصة التاريخية لمبرهنة بنروز</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 5 ===== -->
+  <section class="step" id="s5" data-step="5" data-status="warn">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">5</span><div><span class="eyebrow">الخطوة 5 من 9</span><h2>عتبة الثقب الأسود</h2></div></div>
+      <p class="q">كم يجب أن تكون الحلقة ثقيلة لتصبح ثقبًا أسود؟ وهل يتعلق ذلك بحجمها؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>إن صح تقديرنا، فنسبة (نصف قطر الأفق ÷ نصف قطر الحلقة) تساوي <b>1 عند العتبة</b>، ولا تتغير هذه العتبة مهما غيّرنا حجم الحلقة.</p>
+        <ul class="checks">
+          <li data-s="ok">العتبة لا تتحرك عند تغيير الحجم</li>
+          <li data-s="warn">المطلوب 4πG(U+T)/c⁴ ≥ 1، أي رقم محدد قابل للفحص</li>
+          <li data-s="warn">لكنه تقدير يعتمد على «تخمين الطوق»، وليس حلًّا كاملًا</li>
+        </ul>
+        <div class="gauge" data-label="الأفق ÷ الحلقة (المنطقة الخضراء ≈ العتبة)" data-min="0" data-max="2" data-z1=".95" data-z2="1.05" data-live="rh"></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="rh" aria-label="حلقة وأفقها"></canvas>
+        <div class="readout"><div>الأفق ÷ الحلقة<b id="rh-ratio">0.50</b></div></div>
+        <div class="ctl">
+          <label for="rh-w">ثقل الحلقة <input id="rh-w" type="range" min=".2" max="2" step=".01" value=".5"><output id="rh-w-o">0.50×</output></label>
+          <label for="rh-s">حجم الحلقة <input id="rh-s" type="range" min=".15" max=".42" step=".01" value=".3"><output id="rh-s-o">30%</output></label>
+        </div>
+        <p class="cap" id="rh-msg" style="font-weight:700"></p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">زِد الثقل حتى يصل المؤشر المنطقة الخضراء، ثم غيّر الحجم.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp warn">اجتازت بتقدير</span>
+        <p class="res">العتبة رقم واحد لا يعتمد على الحجم: أكثر من 10⁴² نيوتن لكل حلقة. وبهذا يصبح السؤال «هل الحلقة ثقب أسود؟» سؤالًا له جواب محدد.</p>
+        <div class="eq">U + T ≥ <b>c⁴ / 4πG</b> ≈ 9.63 × 10⁴² N</div>
+        <div class="gives warn"><b>ما أضافته للنظرية:</b> رقم صريح يمكن فحصه، وتأكيد أن الحجم لا يغيّر العتبة. لكنه تقدير، ويحتاج حلًّا عدديًا للنسبية العامة لتحويله إلى برهان.</div>
+        <a class="proofln" href="proofs.html#p2">انظر البرهان (المسألة 2)</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 6 ===== -->
+  <section class="step" id="s6" data-step="6" data-status="ok">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">6</span><div><span class="eyebrow">الخطوة 6 من 9</span><h2>قلب منتظم</h2></div></div>
+      <p class="q">ماذا لو لم يبقَ في المركز انحناء لانهائي أصلًا، بل قلب محدود الانحناء؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>لو نجحت الفكرة فأعلى انحناء في المركز يجب أن يكون <b>رقمًا عاديًا</b> لا ∞، ويجب أن يبقى الشرط الصفري للطاقة محققًا، لأننا ملتزمون بمادة عادية.</p>
+        <ul class="checks">
+          <li data-s="ok">الانحناء الأقصى محدود: 24/ℓ⁴</li>
+          <li data-s="ok">شرط الطاقة الصفري محقق</li>
+          <li data-s="ok">المسارات الجيوديسية تكتمل (يوجد أفقان، وعبر الداخلي يكمل المسافر)</li>
+          <li data-s="warn">شرط الطاقة القوي ينكسر قرب القلب (وهذا لا يمنع المسألة، لكنه ثمن نذكره)</li>
+        </ul>
+      </div>
+      <div class="sim rv">
+        <div class="pair">
+          <canvas id="hf" class="short" aria-label="منحنى f(r) لهايوارد وشفارتسشيلد"></canvas>
+          <canvas id="hk" class="short" aria-label="منحنى الانحناء لهايوارد وشفارتسشيلد بمقياس لوغاريتمي"></canvas>
+        </div>
+        <div class="readout">
+          <div>الأفق الخارجي<b id="o-hp"></b></div>
+          <div>الأفق الداخلي<b id="o-hm"></b></div>
+          <div>أقصى انحناء 24/ℓ⁴<b id="o-kc"></b></div>
+        </div>
+        <div class="ctl"><label for="ell">ℓ <input id="ell" type="range" min=".05" max=".9" step=".01" value=".3"><output id="ell-o"></output></label></div>
+        <p class="cap">الأحمر: شفارتسشيلد، ينفجر نحو ∞ عند المركز. الوردي: هايوارد، يتوقف عند قيمة محدودة. M = 1.</p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp ok">اجتازت الحد</span>
+        <p class="res">نعم. في نموذج هايوارد الانحناء في القلب 24/ℓ⁴ بدل ∞، ويوجد أفقان، والمادة تحقق الشرط الصفري. فمركز الثقب الأسود قد يكون «قلبًا» وليس «نقطة».</p>
+        <div class="eq">f(r) = 1 − 2Mr² / (r³ + 2Mℓ²) &nbsp; ⇒ &nbsp; K<sub>core</sub> = <b>24 / ℓ⁴</b></div>
+        <div class="gives"><b>ما أضافته للنظرية:</b> أثبتت أن «لا لانهاية في المركز» ممكن رياضيًا بمادة مقبولة. لكنها لا تقول مما يتكوّن القلب، ولا لماذا ℓ بهذا الحجم. ومن هنا الخطوة 7.</div>
+        <a class="proofln" href="proofs.html#p5">انظر البرهان (المسألة 5)</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 7 ===== -->
+  <section class="step" id="s7" data-step="7" data-status="warn">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">7</span><div><span class="eyebrow">الخطوة 7 من 9</span><h2>ربط الحلقة بالقلب</h2></div></div>
+      <p class="q">هل الحلقة (الخطوة 2–5) والقلب المنتظم (الخطوة 6) وجهان لشيء واحد؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>لو كانا وجهين لشيء واحد فكثافة القلب 3/(8πℓ²) يجب أن تساوي متوسط كثافة الحلقة عند عتبتها 3/(8πR²) عندما ℓ ≈ R. أي <b>النسبة تقترب من 1</b>.</p>
+        <ul class="checks">
+          <li data-s="ok">النسبة = (R/ℓ)² تساوي 1 تمامًا عند ℓ = R</li>
+          <li data-s="warn">هذا تطابق في الصيغ وليس اشتقاقًا من نظرية</li>
+          <li data-s="warn">لا يوجد بعد نموذج يحسب ℓ من U و T</li>
+        </ul>
+        <div class="gauge" data-label="كثافة القلب ÷ كثافة الحلقة (المنطقة الخضراء ≈ 1)" data-min="0" data-max="4" data-z1=".9" data-z2="1.1" data-live="g7"></div>
+      </div>
+      <div class="sim rv">
+        <canvas id="match" class="short" aria-label="حلقة وقلب بأحجام قابلة للتغيير"></canvas>
+        <div class="ctl"><label for="lr7">حجم القلب ℓ بالنسبة لنصف الحلقة R <input id="lr7" type="range" min=".5" max="2" step=".01" value="1.6"><output id="lr7-o"></output></label></div>
+        <p class="cap">الدائرة الزرقاء: الحلقة (R). الدائرة الوردية: القلب (ℓ). عندما يتطابقان تتطابق الكثافتان.</p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">اجعل المؤشر داخل المنطقة الخضراء.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp warn">اجتازت بتقدير</span>
+        <p class="res">التطابق صحيح: عند ℓ = R تتساوى الكثافتان بالضبط. لكنه تطابق في الشكل، لا يثبت أن القلب «مصنوع» من الحلقة.</p>
+        <div class="eq">ρ<sub>core</sub> / ρ<sub>ring</sub> = <b>(R / ℓ)²</b> = 1 &nbsp; عند &nbsp; ℓ = R</div>
+        <div class="gives warn"><b>ما أضافته للنظرية:</b> ربطت فكرتين مستقلتين بنقطة التقاء واحدة، فصارت الصورة أكثر تماسكًا. وما زال ينقصها اشتقاق حقيقي لـ ℓ.</div>
+        <a class="proofln" href="proofs.html#p5">انظر البرهان</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 8 ===== -->
+  <section class="step" id="s8" data-step="8" data-status="open">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">8</span><div><span class="eyebrow">الخطوة 8 من 9</span><h2>هل تصمد؟</h2></div></div>
+      <p class="q">لو اهتزت الحلقة قليلًا، هل ترجع إلى شكلها، أم تتفكك؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>لو كانت الفكرة قوية، فاهتزازات الحلقة الصغيرة يجب أن تبقى صغيرة مع الزمن، لكل نمط اهتزاز.</p>
+        <ul class="checks">
+          <li data-s="ok">النمطان الأدنيان (n = 0 و n = 1) لا ينهاران أبدًا (كارتر ومارتن، لحلقات الأوتار الدائرية في زمكان مسطح)</li>
+          <li data-s="open">الأنماط n ≥ 2: تعتمد على نسبة سرعتين (c/v)، ولم نحلّها في الزمكان المنحني</li>
+          <li data-s="open">الأفق الداخلي في الثقوب المشحونة والدوّارة غير مستقر (تضخم الكتلة، بويسون وفيرنر 1990)، ولم يُثبت الأمر لقلبنا المنتظم</li>
+        </ul>
+      </div>
+      <div class="sim rv">
+        <canvas id="modes" class="short" aria-label="حلقة تهتز بنمط محدد"></canvas>
+        <div class="ctl">
+          <label for="md-m">النمط m <input id="md-m" type="range" min="2" max="8" step="1" value="3"><output id="md-m-o">3</output></label>
+          <label for="md-a">السعة <input id="md-a" type="range" min="0" max=".25" step=".01" value=".08"><output id="md-a-o">0.08</output></label>
+        </div>
+        <div class="ctl" style="border-top:0;padding-top:0">
+          <span style="color:var(--mute)">ماذا قد يحدث للسعة مع الزمن؟</span>
+          <button class="chip" type="button" data-g="-1" aria-pressed="false">تخمد</button>
+          <button class="chip" type="button" data-g="0" aria-pressed="true">تبقى ثابتة</button>
+          <button class="chip" type="button" data-g="1" aria-pressed="false">تنمو</button>
+        </div>
+        <p class="cap">رسم توضيحي للسيناريوهات الثلاثة. لا نعرف أيّها يحدث فعلًا؛ هذا هو السؤال المفتوح.</p>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp open">سؤال مفتوح</span>
+        <p class="res">لا نعرف. النمطان الأدنيان مطمئنان في الزمكان المسطح، وأنماط أعلى قد تنمو بحسب التفاصيل. والمشكلة الأكبر أن الأفق الداخلي في الثقوب المشحونة والدوّارة يتحول بفعل المادة الساقطة إلى انحناء هائل (تضخم الكتلة)، ولا نعرف إن كان ذلك ينطبق على قلبنا.</p>
+        <div class="eq">δR(θ,t) = R · a · cos(mθ − ωt) &nbsp;؛ &nbsp; ω² = <b>?</b> &nbsp;(مجهول)</div>
+        <div class="gives open"><b>ما أضافته للنظرية:</b> حددت بصدق أكبر نقطة ضعف: الاستقرار. أي باحث جاد سيبدأ من هنا، وإن فشلت فالفكرة كلها تسقط، وهذا هو معنى أن تكون الفكرة علمية.</div>
+        <a class="proofln" href="sources.html">المصادر</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== الخطوة 9 ===== -->
+  <section class="step" id="s9" data-step="9" data-status="warn">
+    <div class="wrap">
+      <div class="sthead"><span class="sno">9</span><div><span class="eyebrow">الخطوة 9 من 9</span><h2>هل تُرصد؟</h2></div></div>
+      <p class="q">هل نستطيع اليوم أن نميّز هذا القلب عن التفرد العادي بالرصد؟</p>
+      <div class="gate">
+        <h4>الحد: ماذا نتوقع لو كنا ماشين صح؟</h4>
+        <p>التلسكوبات الحالية تقيس حجم ظل الثقب الأسود بدقة بضعة بالمئة. لو كان الأثر قابلًا للرصد فيجب أن يزحزح الأفق بنسبة <b>1% أو أكثر</b>.</p>
+        <ul class="checks">
+          <li data-s="warn">الإزاحة النسبية ≈ ℓ² / 4M² (M بالأمتار)</li>
+          <li data-s="warn">إن كان ℓ بطول بلانك فالنتيجة بحدود 10⁻⁷⁹: مستحيل الرصد</li>
+          <li data-s="ok">لكن النموذج يعطي تنبؤًا صريحًا، فهو قابل للدحض لو كان ℓ أكبر</li>
+        </ul>
+        <div class="gauge" data-label="log₁₀ (الإزاحة النسبية) (الأخضر: 1% فأكثر)" data-min="-80" data-max="0" data-z1="-2" data-z2="0" data-live="g9" data-fmt="log"></div>
+      </div>
+      <div class="sim rv">
+        <div class="ctl">
+          <label for="l9">ℓ (log₁₀ بالمتر) <input id="l9" type="range" min="-35" max="4" step=".1" value="-35"><output id="l9-o"></output></label>
+          <label for="m9">M (log₁₀ بكتل الشمس) <input id="m9" type="range" min="0" max="10" step=".01" value="1"><output id="m9-o"></output></label>
+        </div>
+        <div class="ctl" style="border-top:0;padding-top:0">
+          <button class="btn" type="button" data-l="-34.8" data-m="1">طول بلانك · نجم 10×</button>
+          <button class="btn" type="button" data-l="-15" data-m="6.63">حجم بروتون · Sgr A*</button>
+          <button class="btn" type="button" data-l="3" data-m="6.63">كيلومتر · Sgr A*</button>
+        </div>
+        <div class="readout">
+          <div>الإزاحة النسبية للأفق<b id="o-rel"></b></div>
+          <div>هل تُرصد بدقة 1%؟<b id="o-obs"></b></div>
+        </div>
+      </div>
+      <div class="revealrow"><button class="btn primary reveal" type="button">اكشف النتيجة</button><span class="hint">جرّب الأزرار الجاهزة.</span></div>
+      <div class="outcome"><div><div class="box">
+        <span class="stamp warn">اجتازت بشرط</span>
+        <p class="res">إن كان حجم القلب بحدود طول بلانك فالأثر في الأفق أصغر من أي جهاز بعشرات المراتب، ولا أمل في رصده. لا يمكن اختبار الفكرة إلا إن كان ℓ أكبر بكثير مما نتوقع.</p>
+        <div class="eq">δr₊ / r₊ ≈ <b>ℓ² / 4M²</b> &nbsp; ، &nbsp; M<sub>geo</sub> = 1476.6 m × (M / M☉)</div>
+        <div class="gives warn"><b>ما أضافته للنظرية:</b> اختبارًا صريحًا، وهو الفرق بين الفكرة العلمية والخيال. نتيجته الصادمة: بحجم بلانك لا يمكن اختبارها الآن، وهذا نقطة ضعف نذكرها.</div>
+        <a class="proofln" href="lab.html">جرّب كل المحاكيات في المختبر</a>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== مشهد السقوط ===== -->
+  <section class="fall" id="fall" aria-label="مشهد السقوط نحو القلب">
+    <div class="fallpin">
+      <canvas id="fallc" aria-hidden="true"></canvas>
+      <div class="fallhud">
+        <span class="eyebrow">مشهد اختياري · مرّر ببطء</span>
+        <h2 id="fall-t">من بعيد</h2>
+        <p id="fall-p">ثقب أسود ضخم. لا شيء غريب بعد.</p>
+        <div class="falltime"><small>الزمن على ساعتك (Sgr A*)</small><b id="fall-s">0 ثانية</b></div>
+      </div>
+    </div>
+    <p class="cap" style="text-align:center;color:var(--mute);font-size:14px">رسم توضيحي بالنموذج المنتظم. الأرقام الزمنية تقريبية، والقلب نموذج وليس مثبتًا.</p>
+  </section>
+
+  <!-- ===== الحكم ===== -->
+  <section class="step" id="verdict" style="--sc:#f2e9c9">
+    <div class="wrap">
+      <span class="eyebrow">نهاية الرحلة</span>
+      <h2>أين وصلنا؟</h2>
+      <p class="lead">الخلاصة بثلاثة أرقام، ثم الجدول الكامل، ثم ما بعد ذلك.</p>
+      <div class="verdict-score">
+        <div class="card" style="--cc:#3ddc97"><b data-count="4">4</b>اجتازت الحد</div>
+        <div class="card" style="--cc:#ffb547"><b data-count="4">4</b>اجتازته بشرط أو بتقدير</div>
+        <div class="card" style="--cc:#ff5a6e"><b data-count="1">1</b>سؤال مفتوح</div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>الخطوة</th><th>الحالة</th><th>ما ثبت</th><th>ما ينقص</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#s1">1. التفرد ليس نقطة</a></td><td><span class="dot ok"></span>مثبت</td><td>الحلقة حل دقيق (كير)</td><td>حل واقعي بمادة</td></tr>
+          <tr><td><a href="#s2">2. حلقة تقف</a></td><td><span class="dot ok"></span>مثبت</td><td>v² = T/U والكتلة</td><td>سماكة غير معدومة</td></tr>
+          <tr><td><a href="#s3">3. مادة عادية</a></td><td><span class="dot ok"></span>مثبت</td><td>NEC محقق</td><td>—</td></tr>
+          <tr><td><a href="#s4">4. عقبة بنروز</a></td><td><span class="dot warn"></span>عقبة</td><td>المخرج هو الأفق الداخلي</td><td>إثبات أن المخرج مستقر</td></tr>
+          <tr><td><a href="#s5">5. العتبة</a></td><td><span class="dot warn"></span>تقدير</td><td>رقم مستقل عن الحجم</td><td>حل عددي كامل</td></tr>
+          <tr><td><a href="#s6">6. قلب منتظم</a></td><td><span class="dot ok"></span>مثبت</td><td>انحناء محدود</td><td>أصل القلب</td></tr>
+          <tr><td><a href="#s7">7. الربط</a></td><td><span class="dot warn"></span>تقدير</td><td>تطابق عند ℓ = R</td><td>اشتقاق ℓ</td></tr>
+          <tr><td><a href="#s8">8. الاستقرار</a></td><td><span class="dot open"></span>مفتوح</td><td>النمطان n = 0, 1 (زمكان مسطح)</td><td>الأنماط العليا والأفق الداخلي</td></tr>
+          <tr><td><a href="#s9">9. الرصد</a></td><td><span class="dot warn"></span>بشرط</td><td>تنبؤ صريح</td><td>ℓ كبير بما يكفي</td></tr>
+        </tbody></table></div>
+      <h3 style="margin-top:28px">الخطوات التالية</h3>
+      <div class="grid">
+        <div class="card" style="--cc:#4cc9f0"><h3>حل عددي</h3><p>حل معادلات أينشتاين لحلقة سميكة بدل تقديرها.</p></div>
+        <div class="card" style="--cc:#b5f23d"><h3>اشتقاق ℓ</h3><p>حساب حجم القلب من U و T بدل مطابقته.</p></div>
+        <div class="card" style="--cc:#ff5a6e"><h3>الاستقرار</h3><p>تحليل الاهتزازات والأفق الداخلي، وهي أكبر نقطة ضعف.</p></div>
+        <div class="card" style="--cc:#d49bff"><h3>مراجعة الخبراء</h3><p>عرض الفكرة على فيزيائيين وهم من يحكمون عليها فعلًا.</p></div>
+      </div>
+      <div class="note warn"><b>صدق</b><p>هذه الرحلة شرح لفكرة بحثية قيد الاختبار، وليست نظرية مثبتة ولا ورقة محكّمة. ما ثبت هو أن الفكرة <b>غير متناقضة</b> في المراحل التي فحصناها، وليس أنها <b>صحيحة</b>.</p></div>
+      <div class="revealrow"><a class="btn primary" href="shapes.html">ولماذا الحلقة بالذات؟</a><button class="btn" type="button" id="share">احفظ بطاقة رحلتي</button><span class="hint" id="badgeinfo"></span></div>
+    </div>
+  </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
