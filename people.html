@@ -80,11 +80,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var c = CATS[p[0]], d = document.createElement('div');
     d.className = 'card person'; d.dataset.cat = p[0]; d.style.setProperty('--cc', c[1]);
     d.innerHTML = '<div class="top2"><div class="av" aria-hidden="true">' + emblem(p[1]) + '</div><div><h3></h3><div class="en"></div></div></div>' +
-      '<div class="meta"></div><p class="dsc"></p><p class="why"></p>';
+      '<div class="meta"></div><p class="dsc"></p><details><summary>المزيد</summary><p class="more"></p><p class="why"></p></details>';
     d.querySelector('h3').textContent = p[1];
     d.querySelector('.en').textContent = p[2] + ' · ' + p[3];
     d.querySelector('.meta').textContent = p[4];
-    d.querySelector('.dsc').textContent = p[5];
+    var cut = p[5].search(/[.؛]\s/), first = cut > 0 ? p[5].slice(0, cut + 1) : p[5], rest = cut > 0 ? p[5].slice(cut + 2) : '';
+    d.querySelector('.dsc').textContent = first;
+    var mo = d.querySelector('.more'); if (rest) mo.textContent = rest; else mo.remove();
     d.querySelector('.why').textContent = 'علاقته بفكرتنا: ' + p[6];
     box.appendChild(d);
   });

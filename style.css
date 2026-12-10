@@ -503,3 +503,22 @@ details.fold>.inner{padding:0 18px 18px}
 .src li:hover{transform:translateY(-2px);border-color:rgba(255,230,180,.4)}
 .src li b{font-family:var(--font-math);font-size:1.12em;color:#f3e6c4}
 .src li .ref{font-family:var(--font-math);font-style:italic}
+
+[hidden]{display:none!important}
+.fsbtn{position:absolute;top:14px;inset-inline-start:14px;z-index:3;font:700 14px var(--font-body);cursor:pointer;color:var(--fg);padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.fsbtn:hover{border-color:#ff8f5a}
+.fallpin.fs{position:fixed;inset:0;top:0;height:100%;min-height:0;z-index:120;border:0}
+.fallr{display:none;align-items:center;gap:10px;margin-top:8px;color:var(--mute);font-size:14px}
+.fallpin.fs .fallr{display:flex}.fallr input{flex:1;max-width:340px;accent-color:#ff8f5a}
+.flystar{position:fixed;left:50%;top:50%;z-index:200;font-size:96px;line-height:1;color:#ffd36b;text-shadow:0 0 30px #ffb547,0 0 70px rgba(255,211,107,.6);pointer-events:none}
+.starui{position:fixed;right:14px;top:calc(var(--hh,90px) + 12px);z-index:70;display:flex;align-items:baseline;gap:6px;padding:6px 16px 6px 12px;border-radius:99px;background:rgba(12,12,22,.85);border:1px solid rgba(255,211,107,.5);box-shadow:0 0 24px rgba(255,211,107,.25);opacity:0;transform:translateY(-10px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s;direction:ltr}
+.starui.on{opacity:1;transform:none}
+.starui .si{color:#ffd36b;font-size:20px;line-height:1}
+.starui b{font:800 1.2rem var(--font-mono);color:#fff}.starui small{color:var(--mute);font:600 13px var(--font-mono)}
+.starui.bump{animation:bump .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes bump{40%{transform:scale(1.25)}}
+.person details{margin-top:2px}
+.person summary{cursor:pointer;color:var(--cc);font-weight:700;font-size:14px;list-style:none}
+.person summary::after{content:" ▾"}
+.person details[open] summary::after{content:" ▴"}
+.person details p{margin-top:6px;color:var(--mute);font-size:14.5px}

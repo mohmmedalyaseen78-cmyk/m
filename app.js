@@ -1175,6 +1175,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const bi = $('badgeinfo'); if (bi) bi.textContent = badges.size ? 'شارات الاختبار: ' + badges.size + '/9' : '';
   };
   const shuffle = a => { const r = a.map((x, i) => [x, i]); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  /* نجمة تدور في وسط الشاشة ثم تطير إلى عدّاد النجوم */
+  let sui = null;
+  const ui = () => {
+    if (sui) return sui;
+    sui = document.createElement('div'); sui.className = 'starui'; sui.setAttribute('role', 'status');
+    sui.innerHTML = '<span class="si">★</span><b>0</b><small>/9</small>'; document.body.append(sui); return sui;
+  };
+  let hideT = 0;
+  function starFly() {
+    const u = ui(), num = u.querySelector('b'); num.textContent = badges.size - 1;
+    u.classList.add('on'); clearTimeout(hideT);
+    const done = () => { num.textContent = badges.size; u.classList.remove('bump'); void u.offsetWidth; u.classList.add('bump'); hideT = setTimeout(() => u.classList.remove('on'), 3800); };
+    if (REDUCED || !Element.prototype.animate) { done(); return; }
+    const s = document.createElement('div'); s.className = 'flystar'; s.textContent = '★'; document.body.append(s);
+    const tr = u.querySelector('.si').getBoundingClientRect();
+    const dx = tr.left + tr.width / 2 - innerWidth / 2, dy = tr.top + tr.height / 2 - innerHeight / 2;
+    s.animate([
+      { transform: 'translate(-50%,-50%) scale(0) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.5) rotate(200deg)', opacity: 1, offset: .35 },
+      { transform: 'translate(-50%,-50%) scale(1.3) rotate(420deg)', opacity: 1, offset: .62 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.28) rotate(720deg)', opacity: .95 }
+    ], { duration: 1900, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => { s.remove(); done(); };
+  }
   function mountQuiz(step) {
     const n = +step.dataset.step, box = step.querySelector('.outcome .box');
     if (!box || box.querySelector('.quiz')) return;
@@ -1199,7 +1222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       };
       const end = () => {
-        if (ok === 2) { badges.add(n); saveB(); paintBadges(); }
+        if (ok === 2) { const fresh = !badges.has(n); badges.add(n); saveB(); paintBadges(); if (fresh) starFly(); }
         wrap.innerHTML = '<p class="qq">' + (ok === 2 ? 'ممتاز: حصلت على شارة هذه الخطوة.' : 'أجبت ' + ok + ' من 2. اقرأ النتيجة مرة أخرى وجرّب ثانية.') + '</p><button class="btn" type="button">' + (ok === 2 ? 'أعد الاختبار' : 'حاول ثانية') + '</button>';
         wrap.querySelector('button').addEventListener('click', () => { qi = 0; ok = 0; ask(); });
       };
@@ -1219,9 +1242,9 @@ document.addEventListener('DOMContentLoaded', () => {
       [.74, 'الأفق الداخلي', 'هنا أكبر شكوكنا: الاستقرار وتضخم الكتلة. لم نحسمه.'],
       [.88, 'القلب', 'انحناء كبير لكنه محدود (24/ℓ⁴)، لا لانهاية. هذا نموذج وليس مثبتًا.']
     ];
-    let p = 0, shown = -1;
+    let p = 0, shown = -1, fs = false, mp = 0;
     const stars = Array.from({ length: 120 }, () => ({ a: Math.random() * 6.2832, r: Math.random(), s: Math.random() * 1.4 + .4 }));
-    const calc = () => { const r = fall.getBoundingClientRect(), H = Math.max(1, r.height - innerHeight); p = Math.max(0, Math.min(1, -r.top / H)); };
+    const calc = () => { if (fs) { p = mp; return; } const r = fall.getBoundingClientRect(), H = Math.max(1, r.height - innerHeight); p = Math.max(0, Math.min(1, -r.top / H)); };
     const hud = () => {
       let k = 0; ST.forEach((s, i) => { if (p >= s[0]) k = i; });
       if (k !== shown) { shown = k; $('fall-t').textContent = ST[k][1]; $('fall-p').textContent = ST[k][2]; }
@@ -1254,6 +1277,30 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p < .8) { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, 12 + p * 20, 0, 6.2832); ctx.fill(); }
     }, { static: true });
     const onS = () => { calc(); hud(); stf.invalidate(); };
+    const pin = fc.parentElement, fb = $('fall-fs'), fr = $('fall-r');
+    const setP = v => { mp = Math.max(0, Math.min(1, v)); fr.value = mp; onS(); };
+    const toggleFs = v => {
+      if (v === fs) return;
+      fs = v; pin.classList.toggle('fs', v); fb.setAttribute('aria-pressed', String(v)); fb.textContent = v ? 'خروج' : 'ملء الشاشة';
+      document.body.classList.toggle('noscroll', v);
+      if (v) { mp = p; fr.value = mp; try { if (pin.requestFullscreen) pin.requestFullscreen().catch(() => {}); } catch (e) { /* يكفي العرض الكامل داخل الصفحة */ } }
+      else if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* تجاهل */ } }
+      setTimeout(onS, 60);
+    };
+    fb.addEventListener('click', () => toggleFs(!fs));
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && fs) toggleFs(false); });
+    fr.addEventListener('input', () => setP(+fr.value));
+    pin.addEventListener('wheel', e => { if (!fs) return; e.preventDefault(); setP(mp + e.deltaY / 2200); }, { passive: false });
+    let ty = null;
+    pin.addEventListener('touchstart', e => { if (fs && !e.target.closest('input,button')) ty = e.touches[0].clientY; }, { passive: true });
+    pin.addEventListener('touchmove', e => { if (!fs || ty === null) return; const y = e.touches[0].clientY; setP(mp + (ty - y) / (innerHeight * 1.6)); ty = y; e.preventDefault(); }, { passive: false });
+    pin.addEventListener('touchend', () => { ty = null; });
+    addEventListener('keydown', e => {
+      if (!fs) return;
+      if (e.key === 'Escape') toggleFs(false);
+      else if (['ArrowDown', 'PageDown', ' ', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); setP(mp + .04); }
+      else if (['ArrowUp', 'PageUp', 'ArrowRight'].includes(e.key)) { e.preventDefault(); setP(mp - .04); }
+    });
     addEventListener('scroll', () => requestAnimationFrame(onS), { passive: true }); addEventListener('resize', onS); onS();
   }
 
